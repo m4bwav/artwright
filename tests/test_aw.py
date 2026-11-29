@@ -243,6 +243,28 @@ class Sheet(unittest.TestCase):
         code, r = run("sheet", *files, "-o", TMP / "big.png", "--cell", "900")
         self.assertLessEqual(max(r["size"]), aw.SHEET_MAX)
 
+    def test_order_similar(self):
+        # 16 swatches on a 4x4 colour ramp (red across, blue down), shuffled
+        sw = [(r * 80, 40, b * 80) for r in range(4) for b in range(4)]
+        random.Random(7).shuffle(sw)
+        files = [save(noise(16, 16, [c]), "sw%02d.png" % i) for i, c in enumerate(sw)]
+        code, r = run("sheet", *files, "-o", TMP / "sim.png", "--cell", "64", "--order", "similar")
+        self.assertEqual(code, 0)
+        nd = r["neighbour_distance"]
+        self.assertLess(nd["after"], nd["before"] * 0.7)
+        self.assertEqual(sorted(v["file"] for v in r["map"].values()), sorted(files))
+        code2, r2 = run("sheet", *files, "-o", TMP / "sim2.png", "--cell", "64", "--order", "similar")
+        self.assertEqual(r["map"], r2["map"])
+        code3, r3 = run("sheet", *files, "-o", TMP / "inp.png", "--cell", "64")
+        self.assertEqual(r3["order"], "input")
+        self.assertEqual(r3["map"]["A"]["file"], files[0])
+
+    def test_project_2d_pure_matches_spread(self):
+        X = [[float(i), 2.0 * i, 0.5] for i in range(6)]
+        p = aw.project_2d(X)
+        xs = [q[0] for q in p]
+        self.assertEqual(xs, sorted(xs))
+
     def test_letters(self):
         self.assertEqual([aw.letters(i) for i in (0, 25, 26, 27)], ["A", "Z", "AA", "AB"])
 

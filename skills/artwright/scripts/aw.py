@@ -9,7 +9,7 @@ Commands (details: ../references/cli.md):
   doctor [--probe]                 what works here; --probe makes one request to each named route
   info IMG...                      size, alpha use, SHA-256, unique colours, token cost per tier
   fit IMG -o OUT [--long N | --tokens N] [--crop x,y,w,h | --cell RxC:i] [--pixel]
-  sheet IMG|DIR... -o OUT [--cols N] [--cell PX]       contact sheet labelled A, B, C; map in the JSON
+  sheet IMG|DIR... -o OUT [--cols N] [--cell PX] [--order similar]  contact sheet labelled A, B, C; map in the JSON
   stats IMG [--notan DIR]          value, contrast, colourfulness, edges, symmetry, balance, fractal dimension
   light IMG [--box x,y,w,h]        light and shadow families: value gap, temperature shift, chroma ratio
   gamut IMG [--overlay OUT]        hue sectors, gamut shape and area, colour cast
@@ -29,6 +29,7 @@ Commands (details: ../references/cli.md):
   geomgate RENDER_DIR PAINTED [--part P] [--contact A:B] [--out F]  a painting kept its 3D render's shapes
   sprite CAND... --refs DIR|IMG... [--pad 0.15]        a painted sprite's style against reference sprites
 """
+# harvestwright: qm-rasterfairy https://github.com/Quasimondo/RasterFairy tier - 2026-11-28 (sheet --order similar)
 
 import argparse
 import colorsys
@@ -48,7 +49,7 @@ import urllib.request
 import zlib
 from pathlib import Path
 
-VERSION = "0.10.1"
+VERSION = "0.11.0"
 UA = "artwright/%s (+https://github.com/m4bwav/artwright)" % VERSION
 IMG_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff"}
 TIERS = {"standard": (1568, 1568), "high": (2576, 4784)}  # long edge px, max visual tokens (R-20261021-11)
@@ -759,6 +760,106 @@ def cmd_fit(a):
     return out({"out": a.out, "size": [img.w, img.h], "tokens": token_cost(img.w, img.h)})
 
 
+def sheet_features(imgs, bg):
+    """8x8 box thumbnail on the sheet background, 192 RGB values in 0..1; None for unreadable images."""
+    feats = []
+    for img in imgs:
+        if img is None:
+            feats.append(None)
+            continue
+        t = resize_box(img, 8, 8) if img.w >= 8 and img.h >= 8 else resize_nearest(img, 8, 8)
+        feats.append([v / 255.0 for px in flatten(t, bg) for v in px])
+    return feats
+
+
+def project_2d(X):
+    """Centre the rows of X and project them on the first two principal components.
+
+    numpy SVD when numpy is installed, else power iteration on the Gram matrix in pure Python. Each component's
+    sign is fixed (later inputs lean positive) so both routes give the same layout.
+    """
+    n, d = len(X), len(X[0])
+    mu = [sum(r[j] for r in X) / n for j in range(d)]
+    C = [[r[j] - mu[j] for j in range(d)] for r in X]
+    try:
+        import numpy as np
+        U, S, _ = np.linalg.svd(np.array(C, dtype=float), full_matrices=False)
+        comps = [[float(U[i, k] * S[k]) if k < len(S) else 0.0 for i in range(n)] for k in range(2)]
+    except ImportError:
+        G = [[sum(a * b for a, b in zip(C[i], C[j])) for j in range(n)] for i in range(n)]
+        comps = []
+        for _ in range(2):
+            v = [1.0 + 0.01 * i for i in range(n)]
+            lam = 0.0
+            for _it in range(500):
+                w = [sum(g * x for g, x in zip(row, v)) for row in G]
+                norm = math.sqrt(sum(x * x for x in w))
+                if norm < 1e-12:
+                    v, lam = [0.0] * n, 0.0
+                    break
+                w = [x / norm for x in w]
+                done = sum((a - b) ** 2 for a, b in zip(w, v)) < 1e-18
+                v, lam = w, norm
+                if done:
+                    break
+            comps.append([x * math.sqrt(lam) for x in v])  # projection = u * sigma, sigma = sqrt(eigenvalue)
+            G = [[G[i][j] - lam * v[i] * v[j] for j in range(n)] for i in range(n)]
+    for c in comps:
+        lean = sum(i * x for i, x in enumerate(c))
+        if lean < -1e-9 or (abs(lean) <= 1e-9 and c and max(c, key=abs) < 0):
+            c[:] = [-x for x in c]
+    return list(zip(*comps))
+
+
+def grid_assign(points, cells):
+    """Recursive halving: cut the cell set across its longer side, sort the points by the matching coordinate
+    (component 0 runs along columns, 1 along rows), give the first part as many points as it has cells, recurse.
+    points: [(index, (x, y))]; cells: [(row, col)]. Returns {index: (row, col)}."""
+    if len(cells) == 1:
+        return {points[0][0]: cells[0]}
+    rs, cs = [c[0] for c in cells], [c[1] for c in cells]
+    by_col = (max(cs) - min(cs)) >= (max(rs) - min(rs))
+    axis, k = (1, 0) if by_col else (0, 1)
+    vals = sorted(set(c[axis] for c in cells))
+    mid = vals[len(vals) // 2]
+    first = [c for c in cells if c[axis] < mid]
+    second = [c for c in cells if c[axis] >= mid]
+    pts = sorted(points, key=lambda p: (p[1][k], p[0]))
+    res = grid_assign(pts[:len(first)], first)
+    res.update(grid_assign(pts[len(first):], second))
+    return res
+
+
+def neighbour_distance(feats, cols):
+    """Mean Euclidean feature distance between right and down grid neighbours, in slot order."""
+    ds = []
+    for i, f in enumerate(feats):
+        for j in ((i + 1) if (i + 1) % cols else None, i + cols):
+            if f is not None and j is not None and j < len(feats) and feats[j] is not None:
+                ds.append(math.sqrt(sum((a - b) ** 2 for a, b in zip(f, feats[j]))))
+    return round(sum(ds) / len(ds), 4) if ds else None
+
+
+def similar_order(imgs, cols, bg):
+    """Slot order that puts look-alike images next to each other on the sheet.
+
+    Idea credit: Mario Klingemann's RasterFairy (BSD-3, https://github.com/Quasimondo/RasterFairy): project the
+    images to 2D, then fill the grid by recursive halving. Written fresh from notes; no Hungarian leaf step.
+    Returns (order, before, after): order[slot] = input index; unreadable images go last in input order.
+    """
+    feats = sheet_features(imgs, bg)
+    good = [i for i, f in enumerate(feats) if f is not None]
+    before = neighbour_distance(feats, cols)
+    if len(good) < 3:
+        return list(range(len(imgs))), before, before
+    proj = project_2d([feats[i] for i in good])
+    cells = [(s // cols, s % cols) for s in range(len(good))]
+    where = grid_assign([(i, p) for i, p in zip(good, proj)], cells)
+    slot = {rc: i for i, rc in where.items()}
+    order = [slot[c] for c in cells] + [i for i, f in enumerate(feats) if f is None]
+    return order, before, neighbour_distance([feats[i] for i in order], cols)
+
+
 def cmd_sheet(a):
     files = inputs(a.images)
     if not files:
@@ -776,12 +877,22 @@ def cmd_sheet(a):
         raise Fail("--bg takes R,G,B")
     sheet = Img(W, H, bytearray(bytes(bg + (255,)) * (W * H)))
     mapping, scale = {}, max(2, cell // 96)
-    for i, f in enumerate(files):
-        lab_ = letters(i)
+    imgs, errs = [], {}
+    for j, f in enumerate(files):
         try:
-            img = load(f)
+            imgs.append(load(f))
         except Fail as e:
-            mapping[lab_] = {"file": f, "error": str(e)}
+            imgs.append(None)
+            errs[j] = str(e)
+    extra = {"order": a.order}
+    order = list(range(n))
+    if a.order == "similar":
+        order, before, after = similar_order(imgs, cols, bg)
+        extra["neighbour_distance"] = {"before": before, "after": after}
+    for i, j in enumerate(order):
+        f, img, lab_ = files[j], imgs[j], letters(i)
+        if img is None:
+            mapping[lab_] = {"file": f, "error": errs[j]}
             continue
         w, h = fit_dims(img.w, img.h, cell)
         if a.pixel and max(img.w, img.h) <= cell:
@@ -796,7 +907,7 @@ def cmd_sheet(a):
             draw_label(sheet, lab_, cx, cy, scale)
         mapping[lab_] = {"file": f}
     save_png(sheet, a.out)
-    return out({"out": a.out, "size": [W, H], "cell": cell, "map": mapping, "tokens": token_cost(W, H)})
+    return out(dict({"out": a.out, "size": [W, H], "cell": cell, "map": mapping, "tokens": token_cost(W, H)}, **extra))
 
 
 def cmd_stats(a):
@@ -1961,6 +2072,8 @@ def build():
     p.add_argument("--pixel", action="store_true")
     p.add_argument("--no-labels", action="store_true")
     p.add_argument("--bg", default="119,119,119", help="R,G,B behind the cells (neutral grey, L* 50; white skews colour)")
+    p.add_argument("--order", choices=("input", "similar"), default="input",
+                   help="similar: look-alike images sit together (8x8 features, 2D projection, grid split)")
     p = sp.add_parser("stats")
     p.add_argument("image")
     p.add_argument("--edge", type=int, default=256)

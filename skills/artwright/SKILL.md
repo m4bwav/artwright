@@ -34,7 +34,9 @@ contradiction, say so in one line and refresh after the task. Then route:
 - A batch of seeds: `aw.py diversity <folder>` gives mean and minimum pairwise distance, near-identical pairs and a
   one-line `varied` or `samey`; samey seeds call for a prompt or model change, not more rerolls (judge: artwright-judge).
 - Several images, or "show them side by side": one contact sheet (`aw.py sheet <files or folder> -o sheet.png`),
-  then one Read of it. Never one Read per image, never a hand-written PIL or ImageMagick script.
+  then one Read of it. Never one Read per image, never a hand-written PIL or ImageMagick script. For browsing a big
+  batch or spotting clusters and near-twins, `--order similar` puts look-alike images next to each other (labels follow
+  the new positions); keep the default `--order input` for judging, so letters stay predictable.
 - Colours ("main colours", "palette", "how much of it is red"): `aw.py palette <img>` gives the colours and their
   shares; answer from its JSON, not by eye or a one-off script.
 - Numbers before pixels: `aw.py stats <img>` (value, contrast, colourfulness, edges, symmetry, balance). They
