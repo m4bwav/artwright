@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.10.1 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-3, `aw.py cache agreement W --vs W2` (cross-model agreement).
 - 0.10.0 · 2026-11-28 (owner: tag without asking, 2026-10-26), carries 0.9.0, 0.8.2 and 0.8.1: C-20261128-2, `aw.py hatch` (stroke direction).
 - 0.9.0 · untagged: C-20261128-1, `aw.py yardstick` (a look round scored against target stills).
 - 0.8.2 · untagged: C-20261121-2, cartoon level, masking and line-mood rows; no measure.
@@ -39,6 +40,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261128-3 · 2026-11-28 · `aw.py cache agreement W --vs W2`: cross-model agreement (0.10.1)
+because: harvest qm-attentiophages (https://github.com/Quasimondo/Attentiophages docs/11-rater-agreement.md, MIT, Mario Klingemann; idea only, code written fresh).
+files: skills/artwright/scripts/aw.py (`resolved_winners`, `cross_model_agreement`, `--vs`), skills/artwright-judge/SKILL.md (Calibration), tests/test_aw.py (`CrossModel`).
+For pairs resolved in both work folders, the share with the same winner (ties count as an outcome), the ceiling (1 - re-query disagreement of W) and the rater gap between them; None when no pairs are shared.
 
 ### C-20261128-2 · 2026-11-28 · `aw.py hatch`: stroke direction measure (0.10.0)
 because: harvest kevintngo-procedural-rpg (https://github.com/kevintngo/procedural-rpg, MIT; idea only, code written fresh).

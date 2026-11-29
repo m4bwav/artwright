@@ -1,3 +1,4 @@
+# harvestwright: qm-attentiophages https://github.com/Quasimondo/Attentiophages tier A 2026-11-28
 """aw.py: artwright's image tools. Numbers first, pixels second.
 
 Standard library Python 3.9+, Pillow optional (any version from 11), ffmpeg optional for JPEG and WebP when Pillow is
@@ -47,7 +48,7 @@ import urllib.request
 import zlib
 from pathlib import Path
 
-VERSION = "0.10.0"
+VERSION = "0.10.1"
 UA = "artwright/%s (+https://github.com/m4bwav/artwright)" % VERSION
 IMG_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff"}
 TIERS = {"standard": (1568, 1568), "high": (2576, 4784)}  # long edge px, max visual tokens (R-20261021-11)
@@ -1654,6 +1655,8 @@ def cmd_cache(a):
                "by": "human", "shown_first": a.shown_first, "note": a.note, "at": now()}
         jl_add(labels, row)
         return out({"stored": str(labels), "labels": len(jl_read(labels))})
+    if a.action == "agreement" and a.vs:
+        return out(cross_model_agreement(Path(a.args[0] if a.args else a.work), Path(a.vs), labels))
     if a.action == "agreement":
         return out(agreement([Path(w) for w in (a.args or [a.work])], labels))
     raise Fail("cache get|put|stats|label|agreement")
@@ -1699,6 +1702,31 @@ def agreement(works, labels_path):
             "requery_disagreement": round(noise_d / noise_n, 3) if noise_n else None,
             "labels_with_order": first_d, "labels_first_shown_share": round(first_n / first_d, 3) if first_d else None,
             "note": "recompute whenever the judge model changes; below 0.8 both-orders agreement, show ties to a human"}
+
+
+def resolved_winners(wd):
+    """{frozenset(sha_a, sha_b): winner sha or None for a tie} for every resolved pair in a work folder."""
+    res = {}
+    for pid, p in {p["pair"]: p for p in jl_read(wd / "pairs.jsonl")}.items():
+        r = resolve(pid, wd)
+        if r["status"] != "waiting":
+            res[frozenset((p["a"]["sha256"], p["b"]["sha256"]))] = None if r["status"] == "tie" else p[r["winner"]]["sha256"]
+    return res
+
+
+def cross_model_agreement(w, w2, labels_path):
+    # Idea from Quasimondo/Attentiophages docs/11-rater-agreement.md (MIT, Mario Klingemann): re-rate the same items
+    # with a second model; same-model re-query is the ceiling, the gap to the second model is the rater's share.
+    # Written fresh from the harvest notes; no code copied.
+    r1, r2 = resolved_winners(w), resolved_winners(w2)
+    shared = [k for k in r1 if k in r2]
+    cross = round(sum(r1[k] == r2[k] for k in shared) / len(shared), 3) if shared else None
+    rq = agreement([w], labels_path)["requery_disagreement"]
+    ceiling = round(1 - rq, 3) if rq is not None else None
+    gap = round(ceiling - cross, 3) if ceiling is not None and cross is not None else None
+    return {"cross_model_pairs": len(shared), "cross_model_agreement": cross, "ceiling": ceiling, "rater_gap": gap,
+            "target": 0.7, "note": "compare winners or ranks across models, never raw scores; below 0.7 show close "
+            "pairs as ties"}
 
 
 # ----- verdict contract
@@ -2002,6 +2030,7 @@ def build():
     p = sp.add_parser("cache")
     p.add_argument("action", choices=["get", "put", "stats", "label", "agreement"])
     p.add_argument("args", nargs="*")
+    p.add_argument("--vs", help="agreement: a second work folder judged by another model")
     p.add_argument("--rubric", default="artwright-judge")
     p.add_argument("--rubric-version", default="3")
     p.add_argument("--model")

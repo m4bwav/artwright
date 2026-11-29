@@ -425,6 +425,34 @@ class CompareRank(unittest.TestCase):
         self.assertEqual(r["accuracy_vs_labels"], 1.0)
 
 
+class CrossModel(unittest.TestCase):
+    def folder(self, name, winners):
+        wd = Path(tempfile.mkdtemp()) / name
+        wd.mkdir()
+        with open(wd / "pairs.jsonl", "w") as f, open(wd / "matches.jsonl", "w") as g:
+            for i, w in enumerate(winners):
+                pid = "p%d" % i
+                f.write(json.dumps({"pair": pid, "a": {"sha256": "a%d" % i}, "b": {"sha256": "b%d" % i}}) + "\n")
+                for o in ("1", "2"):
+                    g.write(json.dumps({"pair": pid, "order": o, "winner": w}) + "\n")
+        return str(wd)
+
+    def test_three_of_four(self):
+        w = self.folder("m1", ["a", "b", "a", None])
+        w2 = self.folder("m2", ["a", "b", "b", None])
+        code, r = run("cache", "agreement", w, "--vs", w2)
+        self.assertEqual(r["cross_model_pairs"], 4)
+        self.assertEqual(r["cross_model_agreement"], 0.75)
+
+    def test_no_shared_pairs(self):
+        w = self.folder("m1", ["a"])
+        w2 = Path(self.folder("m2", ["a"]))
+        (w2 / "pairs.jsonl").write_text(json.dumps({"pair": "p0", "a": {"sha256": "x"}, "b": {"sha256": "y"}}) + "\n")
+        code, r = run("cache", "agreement", w, "--vs", str(w2))
+        self.assertIsNone(r["cross_model_agreement"])
+        self.assertIsNone(r["rater_gap"])
+
+
 class CacheVerdict(unittest.TestCase):
     def test_cache_roundtrip(self):
         f = save(blocks(20, 20, 2, 99), "cache.png")

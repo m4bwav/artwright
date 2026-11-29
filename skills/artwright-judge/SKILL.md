@@ -110,7 +110,10 @@ judge's sampling is set: a different temperature is a different judge.
 
 The owner's labelled pairs live in `ARTWRIGHT_HOME/calibration/` (artwright-curate). `aw.py cache agreement W`
 reports both-orders agreement (target 0.8 or above), accuracy against the labels and the re-query noise floor.
-Below target, say so in the verdict and lean on ties. Recompute whenever the judge model changes.
+Below target, say so in the verdict and lean on ties. Recompute whenever the judge model changes, and then run
+`aw.py cache agreement W --vs W2` on the same pairs judged by the old and new model: below 0.7
+`cross_model_agreement`, mark the verdict below target and show close pairs as ties. Compare winners, never raw
+scores, across models.
 
 ## Guards
 
