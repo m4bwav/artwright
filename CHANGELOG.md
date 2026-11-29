@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.11.1 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-5, procedural web-stroke drawing cue; no measure.
 - 0.11.0 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-4, `aw.py sheet --order similar`.
 - 0.10.1 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-3, `aw.py cache agreement W --vs W2` (cross-model agreement).
 - 0.10.0 · 2026-11-28 (owner: tag without asking, 2026-10-26), carries 0.9.0, 0.8.2 and 0.8.1: C-20261128-2, `aw.py hatch` (stroke direction).
@@ -41,6 +42,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261128-5 · 2026-11-28 · Procedural web-stroke drawing cue (0.11.1)
+- because: harvest: mrdoob/harmony (id mrdoob-harmony; GPL-3, idea only, nothing copied)
+- files: skills/artwright/references/craft.md (Media cues, Drawing)
+- One row so a critique can name the cobweb look of strokes linked to nearby earlier points, as generative, not hand hatching.
 
 ### C-20261128-4 · 2026-11-28 · `aw.py sheet --order similar` (0.11.0)
 because: harvest qm-rasterfairy (https://github.com/Quasimondo/RasterFairy, BSD-3, Mario Klingemann; idea only, code written fresh, source not opened).

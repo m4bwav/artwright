@@ -175,6 +175,7 @@ Telling the medium from an image is a guess with a confidence level. A photograp
 ### Drawing
 
 - Graphite: grey sheen, smudge, indented lines. Charcoal: matte black, dusty edges, grain of the paper catching the stick. Ink: uniform dark line; pen line swells with pressure, brush line tapers. verified: no
+- Web or "sketchy" procedural strokes: every new stroke point is linked by faint, end-trimmed hairlines to earlier points within a fixed radius, fewer links the farther away; tone builds where strokes overlap into a cobweb shading. Name it as procedural (generative drawing tools), not hand hatching; the tell is straight chords between stroke points rather than marks following form. verified: no (mrdoob/harmony, GPL-3, idea only, 2026-11-28)
 - Construction: figures built from simple solids (Loomis, Bridgman, Vilppu teaching); line weight varies with light, overlap and distance. Uniform weight everywhere reads as traced or generated. verified: no (B-F21, memory)
 
 ### Painting
