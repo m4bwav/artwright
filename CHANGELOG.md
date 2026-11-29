@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.11.0 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-4, `aw.py sheet --order similar`.
 - 0.10.1 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-3, `aw.py cache agreement W --vs W2` (cross-model agreement).
 - 0.10.0 · 2026-11-28 (owner: tag without asking, 2026-10-26), carries 0.9.0, 0.8.2 and 0.8.1: C-20261128-2, `aw.py hatch` (stroke direction).
 - 0.9.0 · untagged: C-20261128-1, `aw.py yardstick` (a look round scored against target stills).
@@ -40,6 +41,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261128-4 · 2026-11-28 · `aw.py sheet --order similar` (0.11.0)
+because: harvest qm-rasterfairy (https://github.com/Quasimondo/RasterFairy, BSD-3, Mario Klingemann; idea only, code written fresh, source not opened).
+files: skills/artwright/scripts/aw.py (`similar_order`, `project_2d`, `grid_assign`, `cmd_sheet`, parser), skills/artwright/SKILL.md (contact sheet line), skills/artwright/references/cli.md (sheet row), tests/test_aw.py (`test_order_similar`).
+8x8 thumbnail features, 2D projection (numpy SVD or pure-Python power iteration), recursive halving split; labels follow positions and the JSON gives neighbour distance before and after. On ComfyUI output batches neighbour distance drops 17 to 38 percent (held-out 25 images: 4.73 to 3.42).
 
 ### C-20261128-3 · 2026-11-28 · `aw.py cache agreement W --vs W2`: cross-model agreement (0.10.1)
 because: harvest qm-attentiophages (https://github.com/Quasimondo/Attentiophages docs/11-rater-agreement.md, MIT, Mario Klingemann; idea only, code written fresh).
