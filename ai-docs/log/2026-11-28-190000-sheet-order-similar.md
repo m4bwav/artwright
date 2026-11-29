@@ -7,3 +7,6 @@ harvestwright: qm-rasterfairy https://github.com/Quasimondo/RasterFairy tier - 2
   4.58 -> 3.81 (-17%). Held-out 25 subfolder PNGs seed 41: 4.73 -> 3.42 (-28%).
 - Equal-variance data gives a degenerate projection: numpy and power iteration then pick different rotations.
   Sign is fixed by "later inputs lean positive"; on non-degenerate data both routes agree to 1e-9.
+- Dead end: power iteration started from a ramp vector (1 + 0.01 i) on the 4x4 swatch test converged inside the
+  degenerate plane and left a zero second component, so the stdlib-only CI run sorted worse than input order. Fix:
+  seeded random start per component and re-orthogonalising against found components each step.

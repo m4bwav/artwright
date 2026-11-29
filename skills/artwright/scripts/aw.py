@@ -787,12 +787,16 @@ def project_2d(X):
         comps = [[float(U[i, k] * S[k]) if k < len(S) else 0.0 for i in range(n)] for k in range(2)]
     except ImportError:
         G = [[sum(a * b for a, b in zip(C[i], C[j])) for j in range(n)] for i in range(n)]
-        comps = []
-        for _ in range(2):
-            v = [1.0 + 0.01 * i for i in range(n)]
+        comps, units = [], []
+        for k in range(2):
+            rnd = random.Random(k + 1)
+            v = [rnd.uniform(-1, 1) for _ in range(n)]
             lam = 0.0
             for _it in range(500):
                 w = [sum(g * x for g, x in zip(row, v)) for row in G]
+                for u in units:  # stay orthogonal to the components already found
+                    dot = sum(a * b for a, b in zip(w, u))
+                    w = [a - dot * b for a, b in zip(w, u)]
                 norm = math.sqrt(sum(x * x for x in w))
                 if norm < 1e-12:
                     v, lam = [0.0] * n, 0.0
@@ -802,6 +806,7 @@ def project_2d(X):
                 v, lam = w, norm
                 if done:
                     break
+            units.append(v)
             comps.append([x * math.sqrt(lam) for x in v])  # projection = u * sigma, sigma = sqrt(eigenvalue)
             G = [[G[i][j] - lam * v[i] * v[j] for j in range(n)] for i in range(n)]
     for c in comps:
