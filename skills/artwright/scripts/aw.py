@@ -1062,6 +1062,56 @@ def cmd_stats(a):
     return out(res)
 
 
+def colour_lock(img, accents=2, max_share=0.25, chroma=0.08, min_share=0.003, merge=30):
+    """Colour lock (harvestwright: viz-colour-lock https://github.com/Aaryan1524/Visualize tier - 2026-12-05):
+    structure stays grey, saturated colour marks only the focus and the forces. Saturated = OKLCh chroma at or
+    over `chroma`; hues in 15-degree bins, smoothed, peaks closer than `merge` degrees fold together, families
+    under `min_share` of the opaque pixels are dropped. Same counting as threewright's `tw palette`."""
+    nb, bw = 24, 15
+    bins, sums, n, sat = [0] * nb, [[0, 0, 0] for _ in range(nb)], 0, 0
+    for r, g, b, al in img.pixels():
+        if al < 128:
+            continue
+        n += 1
+        lin = [(c / 255 / 12.92) if c / 255 <= 0.04045 else ((c / 255 + 0.055) / 1.055) ** 2.4 for c in (r, g, b)]
+        l_ = (0.4122214708 * lin[0] + 0.5363325363 * lin[1] + 0.0514459929 * lin[2]) ** (1 / 3)
+        m_ = (0.2119034982 * lin[0] + 0.6806995451 * lin[1] + 0.1073969566 * lin[2]) ** (1 / 3)
+        s_ = (0.0883024619 * lin[0] + 0.2817188376 * lin[1] + 0.6299787005 * lin[2]) ** (1 / 3)
+        A = 1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_
+        B = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_
+        if math.hypot(A, B) < chroma:
+            continue
+        sat += 1
+        k = int(((math.degrees(math.atan2(B, A)) + 360) % 360) // bw) % nb
+        bins[k] += 1
+        for i, c in enumerate((r, g, b)):
+            sums[k][i] += c
+    if not n:
+        raise Fail("the image is fully transparent")
+    sm = [bins[(k - 1) % nb] + 2 * bins[k] + bins[(k + 1) % nb] for k in range(nb)]
+    peaks = [k for k in range(nb) if sm[k] > 0 and sm[k] >= sm[(k - 1) % nb] and sm[k] > sm[(k + 1) % nb]]
+    dist = lambda p, q: min(abs(p - q) * bw % 360, 360 - abs(p - q) * bw % 360)  # noqa: E731
+    kept = []
+    for p in sorted(peaks, key=lambda k: -sm[k]):
+        if all(dist(p, q) >= merge for q in kept):
+            kept.append(p)
+    fam = {p: [0, [0, 0, 0]] for p in kept}
+    for k in range(nb):
+        if bins[k] and kept:
+            q = min(kept, key=lambda p: dist(k, p))
+            fam[q][0] += bins[k]
+            fam[q][1] = [a + b for a, b in zip(fam[q][1], sums[k])]
+    families = sorted(({"hue": p * bw + bw / 2, "share": round(c / n, 4), "hex": hexc(tuple(round(v / c) for v in rgb))}
+                       for p, (c, rgb) in fam.items() if c and c / n >= min_share), key=lambda f: -f["share"])
+    problems = []
+    if len(families) > accents:
+        problems.append({"problem": "too_many_accents", "count": len(families), "max": accents})
+    if sat / n > max_share:
+        problems.append({"problem": "saturated_structure", "share": round(sat / n, 4), "max": max_share})
+    return {"saturated_share": round(sat / n, 4), "families": families, "accents": accents, "max_share": max_share,
+            "problems": problems, "pass": not problems}
+
+
 def cmd_palette(a):
     img = small(load(a.image), 128)
     cols = [(r, g, b) for r, g, b, al in img.pixels() if al >= 128]
@@ -1082,6 +1132,8 @@ def cmd_palette(a):
             item.update({"nearest": hexc(best[0]), "delta_e": round(dE, 2)})
         res["against"] = {"palette": name, "size": len(pal), "weighted_delta_e": round(total / n, 2),
                           "note": "delta-E 2000; under 2 is hard to see, over 10 is a different colour"}
+    if a.lock:
+        res["lock"] = colour_lock(small(load(a.image), 320), a.accents, a.max_share)
     return out(res)
 
 
@@ -2104,6 +2156,9 @@ def build():
     p.add_argument("image")
     p.add_argument("-k", type=int, default=8)
     p.add_argument("--against")
+    p.add_argument("--lock", action="store_true", help="colour lock: grey structure, saturation only for focus and forces")
+    p.add_argument("--accents", type=int, default=2, help="--lock: saturated hue families allowed")
+    p.add_argument("--max-share", type=float, default=0.25, help="--lock: largest share of saturated pixels")
     p = sp.add_parser("pixel")
     p.add_argument("images", nargs="+")
     p.add_argument("--budget", type=int)

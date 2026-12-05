@@ -123,6 +123,40 @@ class Tokens(unittest.TestCase):
         self.assertLessEqual(aw.token_cost(4000, 3000)["high"]["tokens"], 4784)
 
 
+class ColourLock(unittest.TestCase):
+    # harvestwright: viz-colour-lock https://github.com/Aaryan1524/Visualize tier - 2026-12-05
+    @staticmethod
+    def stripes(spec):
+        cols = [c for c, n in spec for _ in range(n)]
+        cols += [(246, 245, 240)] * (100 - len(cols))
+        img = aw.Img(100, 20)
+        for y in range(20):
+            for x in range(100):
+                img.put(x, y, cols[x])
+        return img
+
+    GREYS = [((241, 240, 234), 20), ((214, 212, 204), 20), ((155, 153, 145), 15), ((75, 78, 84), 10)]
+    ORANGE, COBALT, TEAL = (224, 90, 30), (37, 99, 235), (13, 148, 136)
+
+    def test_grey_structure_and_focus_pass(self):
+        self.assertEqual(aw.colour_lock(self.stripes(self.GREYS))["families"], [])
+        r = aw.colour_lock(self.stripes(self.GREYS + [(self.ORANGE, 8), (self.COBALT, 4)]))
+        self.assertTrue(r["pass"])
+        self.assertEqual(len(r["families"]), 2)
+
+    def test_third_accent_and_coloured_structure_fail(self):
+        r = aw.colour_lock(self.stripes(self.GREYS + [(self.ORANGE, 8), (self.COBALT, 4), (self.TEAL, 6)]))
+        self.assertEqual([p["problem"] for p in r["problems"]], ["too_many_accents"])
+        self.assertTrue(aw.colour_lock(self.stripes(self.GREYS + [(self.ORANGE, 8), (self.COBALT, 4), (self.TEAL, 6)]), accents=3)["pass"])
+        r = aw.colour_lock(self.stripes([(self.ORANGE, 40)]))
+        self.assertEqual([p["problem"] for p in r["problems"]], ["saturated_structure"])
+
+    def test_cli_flag(self):
+        code, r = run("palette", save(self.stripes(self.GREYS + [(self.ORANGE, 8), (self.COBALT, 4), (self.TEAL, 6)]), "lock.png"), "--lock")
+        self.assertEqual(code, 0)
+        self.assertFalse(r["lock"]["pass"])
+
+
 class Palette(unittest.TestCase):
     def test_exact_colours_and_shares(self):
         img = aw.Img(10, 10)
