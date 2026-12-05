@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.0 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-1, `aw.py palette --lock` (colour lock).
 - 0.11.1 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-5, procedural web-stroke drawing cue; no measure.
 - 0.11.0 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-4, `aw.py sheet --order similar`.
 - 0.10.1 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-3, `aw.py cache agreement W --vs W2` (cross-model agreement).
@@ -42,6 +43,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261205-1 · 2026-12-05 · Colour lock: `aw.py palette --lock`
+- because: harvest viz-colour-lock (Aaryan1524/Visualize, MIT, method only; ai-docs/sources/repo/viz-colour-lock.md in technique-harvest)
+- files: skills/artwright/scripts/aw.py (colour_lock, palette), references/cli.md (palette), references/craft.md (Colour lock row), tests/test_aw.py (ColourLock)
+Counts saturated hue families (OKLCh chroma 0.08 and up, peaks within 30 degrees fold together, families under 0.3% dropped) and fails above `--accents` (2) or when saturated pixels pass `--max-share` (0.25). Held-out renders of three explainer scenes: locked passes (1 family), rainbow (6) and tinted (3) fail; `stats` gave the locked and tinted frames the same hot-saturation share (0.005) and no verdict. Same counting as threewright `tw palette`.
 
 ### C-20261128-5 · 2026-11-28 · Procedural web-stroke drawing cue (0.11.1)
 - because: harvest: mrdoob/harmony (id mrdoob-harmony; GPL-3, idea only, nothing copied)
