@@ -1,4 +1,5 @@
 # harvestwright: qm-attentiophages https://github.com/Quasimondo/Attentiophages tier A 2026-11-28
+# harvestwright: viz-colour-lock https://github.com/Aaryan1524/Visualize tier - 2026-12-05 (palette --lock, colour_lock)
 """aw.py: artwright's image tools. Numbers first, pixels second.
 
 Standard library Python 3.9+, Pillow optional (any version from 11), ffmpeg optional for JPEG and WebP when Pillow is
