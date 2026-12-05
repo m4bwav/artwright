@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.1 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-2, budget counts only read text.
 - 0.12.0 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-1, `aw.py palette --lock` (colour lock).
 - 0.11.1 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-5, procedural web-stroke drawing cue; no measure.
 - 0.11.0 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-4, `aw.py sheet --order similar`.
@@ -43,6 +44,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261205-2 · 2026-12-05 · Budget counts only read text (0.12.1)
+- because: user request (yellow size rows came from scripts and content that never enter the model's context)
+- files: scripts/budget.py
+- The size budget counts only what an agent reads. The installed-folder KB row is now "readable markdown in skills/, KB" (.md and .txt under skills/, evals and fixtures excluded; green 300, yellow 500, 238 KB today). Raw installed size, tracked repository size and the largest file under skills/ and the aw*.py scripts are info rows: printed, never yellow, red only past an accident ceiling (installed 5 MB, repository 20 MB, any file under skills/ 1 MB). No skill content changed.
 
 ### C-20261205-1 · 2026-12-05 · Colour lock: `aw.py palette --lock`
 - because: harvest viz-colour-lock (Aaryan1524/Visualize, MIT, method only; ai-docs/sources/repo/viz-colour-lock.md in technique-harvest)
