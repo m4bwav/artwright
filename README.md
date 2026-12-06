@@ -44,8 +44,8 @@ established, and writes the ranking, the brief checks and the next prompt into `
 
 ## aw.py
 
-`skills/artwright/scripts/aw.py` is one standard-library Python file (3.9 or later). Pillow is used when present
-and never required; without it, PNG is decoded in pure Python and JPEG or WebP through ffmpeg. Every command prints
+`skills/artwright/scripts/aw.py` is one standard-library Python file (3.9 or later, [how to install](https://github.com/m4bwav/artwright/wiki/Install-Python)). Pillow is used when present
+and never required; without it, PNG is decoded in pure Python and JPEG or WebP through ffmpeg ([how to install](https://github.com/m4bwav/artwright/wiki/Install-Ffmpeg)). Every command prints
 one JSON object (a failure is `{"ok": false, "error": ...}` with exit 1); a usage mistake prints argparse's usage
 text and exits 2, and `--version` prints plain text.
 
@@ -81,6 +81,8 @@ More on each pairing, with an example flow: [Works with](https://github.com/m4bw
 
 ## Install
 
+New to this? Start with [Getting started](https://github.com/m4bwav/artwright/wiki/Getting-Started).
+
 Claude Code: add this repository as a plugin marketplace and install `artwright`:
 
 ```
@@ -90,7 +92,7 @@ Claude Code: add this repository as a plugin marketplace and install `artwright`
 
 Other agents: link or copy each folder under `skills/` into your agent's skills folder (`~/.claude/skills`,
 `~/.agents/skills`, `~/.copilot/skills` or `.cursor/skills`). The skills share `artwright/scripts`, so install all
-four together. Optional: `pip install pillow` for speed and every image format.
+four together. Optional: `pip install pillow` for speed and every image format ([how to install](https://github.com/m4bwav/artwright/wiki/Install-Python#optional-pillow)).
 
 ## Privacy
 
