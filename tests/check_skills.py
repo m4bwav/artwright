@@ -159,7 +159,7 @@ def check_text():
     for p in files():
         r = rel(p)
         if p.suffix.lower() in IMAGES:
-            if not r.startswith(".github/images/"):
+            if not (r.startswith(".github/images/") or r == ".claude-plugin/icon.png"):
                 problems.append("%s: images stay out of the repository (fixtures are drawn in code or fetched)" % r)
             continue
         if p.suffix not in TEXT and p.name not in (".gitignore", ".gitattributes"):
