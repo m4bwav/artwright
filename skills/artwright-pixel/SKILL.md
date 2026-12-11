@@ -44,6 +44,9 @@ That is a fixer's job before any critique: say so and point to the fixers below.
 Named palettes: `pico-8` is built in (CC0); any other Lospec slug is fetched once on request and cached
 (`nintendo-entertainment-system`, `endesga-32`, `sweetie-16`, `dawnbringer-32`...). Never crawl Lospec.
 
+Too many colours and no palette to lock to: pixelwright's `pxw.py palette IN OUT --colours N --reduce merge`
+keeps only colours the image already has (no averaged, invented ones), so a render's true colours survive.
+
 ## Step 2: look (critique in priority order)
 
 View the native-size preview at an integer zoom (`--preview`, or `aw.py fit <img> -o x.png --pixel --long 512`),

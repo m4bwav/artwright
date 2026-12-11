@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.2 · 2026-12-11 (owner: tag without asking, 2026-10-26): C-20261211-1, point to pixelwright's `--reduce merge`.
 - 0.12.1 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-2, budget counts only read text.
 - 0.12.0 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-1, `aw.py palette --lock` (colour lock).
 - 0.11.1 · 2026-11-28 (owner: tag without asking, 2026-10-26): C-20261128-5, procedural web-stroke drawing cue; no measure.
@@ -44,6 +45,12 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261211-1 · 2026-12-11 · Point to pixelwright `--reduce merge` (0.12.2)
+
+because: user request (harvest palette-snapper, Sprite Fusion, MIT); pixelwright 1.18.0 measured 0 invented colours against 4-6 for median cut.
+files: skills/artwright-pixel/SKILL.md (Step 1, named palettes).
+Added one line sending colour reduction without a fixed palette to `pxw.py palette --colours N --reduce merge`.
 
 ### C-20261205-2 · 2026-12-05 · Budget counts only read text (0.12.1)
 - because: user request (yellow size rows came from scripts and content that never enter the model's context)
