@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.3 · 2026-12-12: C-20261212-1, values-first and lit-above-shadow craft row; no measure.
 - 0.12.2 · 2026-12-11 (owner: tag without asking, 2026-10-26): C-20261211-1, point to pixelwright's `--reduce merge`.
 - 0.12.1 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-2, budget counts only read text.
 - 0.12.0 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-1, `aw.py palette --lock` (colour lock).
@@ -45,6 +46,12 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261212-1 · 2026-12-12 · Values-first shading row (0.12.3)
+
+because: harvest rd-shading-tinting (Reddit r/PixelArt shading thread; practitioner advice, verdict note).
+files: skills/artwright-pixel/references/pixel-art.md (Craft rules with thresholds).
+One row: block values in 4 to 6 greys then recolour at equal value; the darkest lit tone stays above the lightest shadow tone scene-wide. No script: a check needs a lit/shadow mask.
 
 ### C-20261211-1 · 2026-12-11 · Point to pixelwright `--reduce merge` (0.12.2)
 

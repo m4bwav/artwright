@@ -30,6 +30,7 @@ Back to [SKILL.md](../SKILL.md).
 | Dither limits | Only between neighbouring, low-contrast ramp steps; never on parts that animate (it shimmers) or on small sprites | Azzi pp. 111, 116-120; Silber §9.5 | book |
 | Native size | The smallest feature that must read (an eye, a button) sets the sprite's size, not the other way round | Azzi p. 95 | book |
 | Value separation | A detail of one to three pixels must differ from its neighbours in value, not hue alone: equal-value blue edges read fuzzy, blue on black barely separates, yellow on white is weak | CGPP §28.19 p. 780 (the pixel translation is ours) | book |
+| Values first | Block the piece in 4 to 6 greys to lock values, then recolour each grey at the same perceived value; in a lit scene the darkest lit tone stays lighter than the lightest shadow tone everywhere, or light and shadow stop reading apart. Warm sunlight pushes shadow hues toward blue or purple; distance fades toward the sky colour | Reddit r/PixelArt shading thread, practitioner advice, no measure ([1ydf9it](https://www.reddit.com/comments/1ydf9it/), harvestwright: rd-shading-tinting https://www.reddit.com/comments/1ydf9it/ tier - 2026-12-12) | no |
 | Line rhythm | Irregular run patterns (2, 1, 2, 2, 1) are aliasing; long straight lines read cleanest on whole ratios (1:1, 2:1, 3:1) | CGPP §18.2 pp. 498-499 | book |
 | Dark seam | A thin dark line between two clashing colours settles them, one reason outlines work | CGPP §28.19 p. 779 | book |
 
