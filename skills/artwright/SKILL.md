@@ -47,6 +47,9 @@ contradiction, say so in one line and refresh after the task. Then route:
   ([references/cli.md](references/cli.md)).
 - A sprite or cut-out with transparency: `stats`, `light`, `gamut` and `depth` measure its opaque pixels and
   report the transparent share in `alpha`; never read a transparent background as white highlights.
+- A cut-out with see-through patches inside the figure (eyes, pale skin, grey hair) was cut by colour off a
+  background close to the subject. Flag it as a defect, not as style. pixelwright `pxw.py holes <cut> --source <uncut>`
+  finds and fills them. Ask for art made on transparency, or on a key colour the subject does not use.
 - A painting made over a 3D render (render-then-paint, img2img or ControlNet over a Blender render): run
   `aw.py geomgate <render dir> <painted>` before judging it. It checks the rim and spokes of a ring part, a new
   object inside a part, and parts that must touch; the render folder's contract is
