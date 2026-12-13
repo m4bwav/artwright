@@ -71,7 +71,8 @@ contradiction, say so in one line and refresh after the task. Then route:
    value groups, focal point, eye path, balance, colour and temperature, light logic (`aw.py light`), air
    (`aw.py depth`), line, edges, space, rendering integrity. `aw.py comp` gives masses, focal margin, border pull.
    Ask too: is the darkness designed (where the shadow masses sit and whether they hold the composition), and what
-   was left out and whether that omission helps.
+   was left out and whether that omission helps; whether the subject is whole, cropped or cut off and whether that
+   suits it; and when the brief names a mood, whether mark weight, value key and placement in the frame carry it.
 3. **Critic pass.** Each claim names a region ("upper left, the sky band", "the right hand") and a reason. Drop
    any claim that cannot point at something. No "looks good", no "feels", no "somewhat".
 4. **Verdict:** the top two or three issues, most important first, one concrete fix each; then what works and
