@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.4 · 2026-12-12: C-20261212-2, mood carriers, overworked final, crop question; no measure.
 - 0.12.3 · 2026-12-12: C-20261212-1, values-first and lit-above-shadow craft row; no measure.
 - 0.12.2 · 2026-12-11 (owner: tag without asking, 2026-10-26): C-20261211-1, point to pixelwright's `--reduce merge`.
 - 0.12.1 · 2026-12-05 (owner: tag without asking, 2026-10-26): C-20261205-2, budget counts only read text.
@@ -46,6 +47,12 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261212-2 · 2026-12-12 · Mood carriers and the overworked final (0.12.4)
+
+because: book harvest (Sam Marshall, Sketch: A Project Guide to Drawing with Confidence, 2026, ch. 4, 13).
+files: skills/artwright/references/craft.md (Drawing checks), skills/artwright/SKILL.md (Critique of one work, step 2), skills/artwright-judge/SKILL.md (A pair).
+Two eye checks: mood carriers (mark weight, value key, placement) when a brief names a feeling, and the overworked final when a refined take loses energy; the critique also asks whether the subject's crop suits it. No script: both need judgement.
 
 ### C-20261212-1 · 2026-12-12 · Values-first shading row (0.12.3)
 

@@ -29,7 +29,8 @@ from two candidates to four or more degrades models about seven times as much as
 - a split between the two orders is a tie, flagged for a human, never a coin toss;
 - orders that agree show the judge is consistent, not that the call is wide. When no craft defect separates two
   finished works (both intact, both skilled), the pick is taste: say it is close, name the taste axis (calm
-  against drama, say) and never call one "objectively" or "universally" better.
+  against drama, say) and never call one "objectively" or "universally" better. When the pair is an earlier take and its refined or upscaled
+  version, check the later one did not lose line energy or value contrast (overworked final, craft.md Drawing checks).
 
 ## A batch
 
