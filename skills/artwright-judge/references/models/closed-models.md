@@ -18,9 +18,21 @@ Shared rules for all hosted models:
 
 ## Gemini image (Nano Banana family)
 
-- **Models:** Nano Banana (Gemini 2.5 Flash Image), Nano Banana 2, and Nano Banana Pro (Gemini 3 Pro Image). Model IDs conflict across sources (`gemini-3-pro-image` or `-preview`). `verified: no`
-- **Prompting:** Google's "golden rule" is to describe the scene in sentences, not keyword stacks. Strong at in-image text and conversational edits. Up to 14 reference images is reported for Pro. `verified: no` (secondary)
-- **Imagen:** older Imagen generations had a negative prompt field; whether current Imagen models honour it is unconfirmed. `verified: no`
+Checked 2026-12-15 against Google's image-generation docs (aistudio.google.com/docs/image-generation; the ai.google.dev page redirects there). R-20261215-1.
+
+- **Models:** Nano Banana 3 `gemini-nano-banana-3` (latest; Google says to use it for new projects), Nano Banana 2.1 `gemini-nano-banana-2.1`, Nano Banana 2 `gemini-3.1-flash-image`, Nano Banana 2 Lite `gemini-3.1-flash-lite-image` (fastest and cheapest, weak with many references and multi-turn edits), Nano Banana Pro `gemini-3-pro-image`, legacy Nano Banana `gemini-2.5-flash-image`. `verified: yes`
+- **Settings, not prompt words:** aspect ratio and size are config fields. 1K, 2K and 4K on all; 8K on Nano Banana 3 only; 512 px on 3.1 Flash Image only. Nano Banana 3, 2.1 and 3.1 Flash add 1:4, 4:1, 1:8 and 8:1. `thinking_level` is minimal, medium or high on 3 and 2.1 (default medium), minimal or high on the 3.1 Flash models (default minimal); it cannot be turned off and its tokens are billed. On Nano Banana 3, `temperature` and `top_p` are deprecated in favour of `thinking_level`. `verified: yes`
+- **References:** up to 14 images per prompt. Nano Banana 3, 2.1 and 3.1 Flash keep up to 4 characters and 10 objects; Pro keeps 5 at high fidelity; 2.5 Flash takes 3. `verified: yes`
+- **Transparency:** Nano Banana 3 only, PNG only (JPEG with transparency is an error). Never write "checkerboard", or a white, black or solid background, into the prompt; say the subject is isolated on a transparent background. Treat alpha under 16 as empty when cropping. `verified: yes`
+- **Google's prompt rules:** describe the scene in sentences and be specific; say what the image is for; describe what should appear, not what should not (there is no negative field, and Imagen is shut down on the Gemini API); put exact text in quotes and describe its font; use photographic terms for framing; split a complex scene into steps and refine with small follow-up edits; in an edit, describe the features that must stay. `verified: yes`
+- **Practice from one tester's 137 prompts at 2K** (The Spinoza Journal, 2026-12-12: 132 worked first time, 5 after a rewrite). `verified: no` (secondary, one tester, results not checked here)
+  - Order: output format first (thumbnail, brand board), then subject, setting, camera and light; end with a keep list (face, hair, clothes, background).
+  - Name references by number ("the woman in image 1"). Two invented people stayed recognisable across 31 images with one portrait each and a keep-the-face line.
+  - Count things and state the total. Use high thinking for text, counts, layouts and JSON; medium for photos.
+  - Give every edit a measurable target: a position with height and a body landmark, a size, a hex code, each lighting change listed. All five rewrites swapped a vague phrase for such a target ("left chest" put a logo near the hem; "make it evening" barely changed).
+  - A JSON prompt is a template for edit series: keep the fields, change one value. It kept a title's capitals where plain text changed them.
+- **Check in the output** (same tester, `verified: no`): text nobody asked for (headlines, taglines, icon labels; end text work with "no other text"); changed letter case; a removal that also took a nearby object; added people too small unless their share of the frame was stated; people moved to a new scene in new clothes unless the clothes were named; a day-to-night edit that stops at dusk.
+- **Not confirmed:** the tester quotes Google edit scores of 0.824 for Nano Banana 3 against 0.701 for 2.1 (both with thinking); the docs page read on 2026-12-15 does not show them. `verified: no`
 
 ## Midjourney
 
