@@ -340,3 +340,10 @@ Four tracks; every refresh runs at least one query on each, scoped to the period
 - Sources: Chip Huyen, *AI Engineering* (O'Reilly, 2025), chapters on evaluation and AI as a judge
 - Magnitude: 0.3
 - Applied: skills/artwright-judge/SKILL.md (batch steps 5-6, cache line); rubric (Procedure 4, Abstain); aw.py `rank` cycles, `cache` key and `--shown-first`; skills/artwright-curate/SKILL.md (labels)
+
+### R-20261214-1 · 2026-12-14 · Pose from a generated stand-in plus a character view; pose words by place in the frame (r/StableDiffusion thread)
+- Summary: a maker reports replacing a character LoRA with an image-edit route: one character sheet (three turnaround views and a face close-up on white) and one stand-in pose picture (a figure in a featureless grey full-body suit covering the face, on white), both from text prompts, then one edit per pose that puts the character in the stand-in's place, keeping the stand-in's pose and the character's style. No numbers. In the comments, two practitioners say a multi-panel sheet as one reference weakens the edit and separate views work better; one calls the shown result the easy case because character and stand-in share one model and style; one shows pose prompts that place each body part in the frame and name the near and far leg instead of left and right, reached after several rounds per pose.
+- Track: practice
+- Sources: r/StableDiffusion post 1yfddj4 (2026-12, 73 comments; read from the Arctic Shift archive; ideas only)
+- Magnitude: 0.1
+- Applied: skills/artwright-judge/references/models/README.md (two rules under "Rules that hold across all of them", `verified: no`)
