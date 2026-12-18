@@ -354,3 +354,10 @@ Four tracks; every refresh runs at least one query on each, scoped to the period
 - Sources: Google AI Studio docs, image generation (aistudio.google.com/docs/image-generation, read 2026-12-15); Kamran Arshad, "137 Nano Banana 3 Prompts", The Spinoza Journal, updated 2026-12-12 (https://thespinozajournal.com/blogs/nano-banana-3-prompts; ideas only, carries tool discount offers)
 - Magnitude: 0.3 (model profile replaced; practice rules unverified, no generation run)
 - Applied: skills/artwright-judge/references/models/closed-models.md (Gemini image section rewritten: models, settings, references, transparency and Google's rules `verified: yes`; tester practice and output checks `verified: no`)
+
+### R-20261218-1 · 2026-12-18 · Arena-T2I Hard: Benchmarking and Improving Faithfulness with Dependency-Aware Checklist
+- Summary: On 310 hard prompts from real arena logs with ~30 yes/no constraints each, the best closed model scores 0.855 and public arena rankings fail to predict faithfulness, since Bradley-Terry preference favours aesthetics. A dependency-aware checklist (a DAG of yes/no questions where failed parents zero their children) works as reward and evaluator. For artwright: judge takes with a decomposed constraint checklist that skips child checks when a parent fails, not one holistic VLM score or arena rank.
+- Track: subject
+- Sources: https://arxiv.org/abs/2606.31711
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
