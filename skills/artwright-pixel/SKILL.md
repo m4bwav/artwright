@@ -55,7 +55,7 @@ never a smoothed resize. Then, in this order, stopping at the first level that f
 1. **Read at 1x**: is the subject readable at native size? A cold read before the brief.
 2. **Silhouette**: clear shape filled black; limbs at least two pixels thick; a pose that reads.
 3. **Value**: three or more value steps; light and shadow sides separate in greyscale.
-4. **Palette roles**: each colour has a job; ramps hue-shift (up to about 20 degrees a step), brightness rises
+4. **Palette roles**: each colour has a job; ramps hue-shift a little each step (most 5 to 15 degrees, rarely past 20; `pxw.py tech` reports `hue_step`), brightness rises
    steadily, saturation peaks mid-ramp; no near-duplicates.
 5. **Clusters**: no noise, no orphan pixels outside textures, no pillow shading, no banding.
 6. **Outlines**: consistent; selective outlining (lighter where light hits); jaggies follow monotonic steps.

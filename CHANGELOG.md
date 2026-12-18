@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.5 · 2026-12-17: C-20261217-1, hue step per ramp measured; no measure of the skill.
 - 0.12.4 · 2026-12-12: C-20261212-2, mood carriers, overworked final, crop question; no measure.
 - 0.12.3 · 2026-12-12: C-20261212-1, values-first and lit-above-shadow craft row; no measure.
 - 0.12.2 · 2026-12-11 (owner: tag without asking, 2026-10-26): C-20261211-1, point to pixelwright's `--reduce merge`.
@@ -47,6 +48,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261217-1 · 2026-12-17 · Hue step per ramp, measured (0.12.5)
+- because: pixelwright 1.36.0 `tech` measured 108 pixel-art pieces: median step 6 to 7 degrees, about 15% of steps over 20, so "up to about 20" holds as a ceiling but reads as the target.
+- files: skills/artwright-pixel/SKILL.md (Palette roles).
+- The critique now names the usual size of a step and points at the measure.
 
 ### C-20261212-2 · 2026-12-12 · Mood carriers and the overworked final (0.12.4)
 
