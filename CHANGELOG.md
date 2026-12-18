@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.6 · 2026-12-17: C-20261217-2, painterly digital still-life cues; no measure.
 - 0.12.5 · 2026-12-17: C-20261217-1, hue step per ramp measured; no measure of the skill.
 - 0.12.4 · 2026-12-12: C-20261212-2, mood carriers, overworked final, crop question; no measure.
 - 0.12.3 · 2026-12-12: C-20261212-1, values-first and lit-above-shadow craft row; no measure.
@@ -48,6 +49,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261217-2 · 2026-12-17 · Painterly digital still-life cues (0.12.6)
+- because: user request (harvest a third-party digital painting the user shared; techniques only, the image is not stored or copied).
+- files: skills/artwright/references/craft.md (Media cues, Painting).
+- Six recipe and critique cues: chromatic greys with cool edge light, paint-then-ink layers, broken colour, radiating structure, detail falloff, seasoning accent.
 
 ### C-20261217-1 · 2026-12-17 · Hue step per ramp, measured (0.12.5)
 - because: harvest item pixelart-hue-step (local folder); pixelwright 1.36.0 `tech` measured 108 pixel-art pieces: median step 6 to 7 degrees, about 15% of steps over 20, so "up to about 20" holds as a ceiling but reads as the target.
