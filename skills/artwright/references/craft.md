@@ -191,6 +191,22 @@ Telling the medium from an image is a guess with a confidence level. A photograp
 | Fresco | Matte surface, seams between day sections (giornate), limited lime-fast palette | no |
 | Digital | Perfectly even gradients, layer-blend glows, repeated brush stamps; AI images add melted detail, inconsistent light and text errors | no |
 
+Painterly digital (broken-colour still life). Cues and recipe, read from one third-party painting (techniques
+only, nothing copied); verified: no (single example, 2026-12-17):
+
+- Chromatic greys: shadows and planes in violet, teal and maroon; no neutral grey or black anywhere. A cool cyan or
+  mint edge light on a warm subject separates it without a darker outline.
+- Two layers: flat painted blocks for form, then a separate loose ink line layer (navy, not black) for surface
+  pattern, drawn slightly off the forms underneath.
+- Broken colour: large areas are many short strokes of neighbouring hues, not one fill; dry-brush streaks and
+  grain stay visible. This is the opposite of the even AI gradient above and a cheap finish against it.
+- Radiating structure: round subjects (fruit sections, flowers, wheels) are built from strokes fanning out from a
+  centre, which reads as form and texture at once.
+- Detail falloff: detail and stroke density peak on the subject; the background is a few big planes. Judge it by
+  where the small strokes cluster.
+- Seasoning accent: a small hue outside the main palette (coral against greens, oranges and blues) repeated at the
+  edges and once inside the subject ties the frame together (see Colour: accent).
+
 ### Sculpture
 
 Subtractive (carving: tool marks, chisel facets), additive (modelling: thumb and tool marks in clay or wax), cast (lost-wax or sand: seams, patina, chasing), constructed or assembled. Judge silhouette from several views, mass and weight, surface against form, and the base. A single photo shows one view only; say so. verified: no (B-F21)
