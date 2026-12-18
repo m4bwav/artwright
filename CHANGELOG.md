@@ -50,7 +50,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 ## Changes
 
 ### C-20261217-1 · 2026-12-17 · Hue step per ramp, measured (0.12.5)
-- because: pixelwright 1.36.0 `tech` measured 108 pixel-art pieces: median step 6 to 7 degrees, about 15% of steps over 20, so "up to about 20" holds as a ceiling but reads as the target.
+- because: harvest item pixelart-hue-step (local folder); pixelwright 1.36.0 `tech` measured 108 pixel-art pieces: median step 6 to 7 degrees, about 15% of steps over 20, so "up to about 20" holds as a ceiling but reads as the target.
 - files: skills/artwright-pixel/SKILL.md (Palette roles).
 - The critique now names the usual size of a step and points at the measure.
 
