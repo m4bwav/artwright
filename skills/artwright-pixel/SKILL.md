@@ -50,7 +50,8 @@ keeps only colours the image already has (no averaged, invented ones), so a rend
 ## Step 2: look (critique in priority order)
 
 View the native-size preview at an integer zoom (`--preview`, or `aw.py fit <img> -o x.png --pixel --long 512`),
-never a smoothed resize. Then, in this order, stopping at the first level that fails badly:
+never a smoothed resize. First name the style: a piece in a style from [styles.md](references/styles.md) (neon rim-light on
+black, ...) breaks some rules on purpose, so judge it by that style's marks. Then, in this order, stopping at the first level that fails badly:
 
 1. **Read at 1x**: is the subject readable at native size? A cold read before the brief.
 2. **Silhouette**: clear shape filled black; limbs at least two pixels thick; a pose that reads.
