@@ -13,5 +13,5 @@ explain it. Add an entry when a critique would otherwise call a deliberate choic
   smears are long soft runs), and the "few colours" habit (the spectrum smears need many hues).
 - Still judge: the rim reads as one shape at 1x, one light direction for every rim, the streaks keep a steady
   rhythm, and the accents do not crowd the subject.
-- Source: a pixel-art wallpaper study (harvest item pixelart-style-neon-rim, 2026-12-17), pointed out by the
+- Source: a pixel-art wallpaper study (harvest item pixelart-style-neon-rim, local folder, 2026-12-17), pointed out by the
   owner.
