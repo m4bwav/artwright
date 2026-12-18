@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.7 · 2026-12-17: C-20261217-3, style catalogue for pixel critique; no measure.
 - 0.12.6 · 2026-12-17: C-20261217-2, painterly digital still-life cues; no measure.
 - 0.12.5 · 2026-12-17: C-20261217-1, hue step per ramp measured; no measure of the skill.
 - 0.12.4 · 2026-12-12: C-20261212-2, mood carriers, overworked final, crop question; no measure.
@@ -49,6 +50,10 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261217-3 · 2026-12-17 · Name the style before the craft rules (0.12.7)
+- because: harvest item pixelart-style-neon-rim (local folder, pointed out by Mark): a neon rim-light piece breaks fill and AA rules on purpose, and the critique would have called that a defect.
+- files: skills/artwright-pixel/SKILL.md (Step 2), new skills/artwright-pixel/references/styles.md (first entry: neon rim-light on black).
 
 ### C-20261217-2 · 2026-12-17 · Painterly digital still-life cues (0.12.6)
 - because: user request (harvest a third-party digital painting the user shared; techniques only, the image is not stored or copied).
