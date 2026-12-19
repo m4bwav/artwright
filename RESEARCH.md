@@ -361,3 +361,10 @@ Four tracks; every refresh runs at least one query on each, scoped to the period
 - Sources: https://arxiv.org/abs/2606.31711
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b1-keepers.json)
+
+### R-20261219-1 · 2026-12-19 · When Chekhov's Gun Fires Anyway: Over-Realization in Text-to-Image Models
+- Summary: Objects a prompt mentions under negation, inside a belief or imagination, as a simile vehicle or hidden by viewpoint tend to appear anyway; usual alignment metrics do not catch it. For artwright: prompt rule to leave such objects out of the text entirely, and a review check for them.
+- Track: subject
+- Sources: https://arxiv.org/abs/2611.16630
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
