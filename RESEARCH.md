@@ -368,3 +368,10 @@ Four tracks; every refresh runs at least one query on each, scoped to the period
 - Sources: https://arxiv.org/abs/2611.16630
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
+
+### R-20261220-1 · 2026-12-20 · BFS: Back-to-Front Layered Image Synthesis via Knowledge Transfer
+- Summary: Generates foreground layers on a given background from user guidance, back to front, for editable layered images. For artwright: a route to layered (compositable) outputs rather than decomposing a flat image.
+- Track: subject
+- Sources: https://doi.org/10.1145/3799902.3811228
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b3-keepers.json)
