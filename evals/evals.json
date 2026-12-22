@@ -305,7 +305,7 @@
     },
     {
       "id": "outcome-pixel-pair",
-      "kind": "outcome",
+      "kind": "outcome", "holdout": true,
       "tier": "paid",
       "prompt": "Which sprite is better made: evals/fixtures/out/sprite_clean.png or evals/fixtures/out/sprite_fake.png?",
       "expectations": [
