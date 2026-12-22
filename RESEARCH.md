@@ -413,3 +413,10 @@ Four tracks; every refresh runs at least one query on each, scoped to the period
 - Sources: https://skills.sh, https://registry.modelcontextprotocol.io, https://pypi.org/project/pillow/, https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai, https://arxiv.org/abs/2611.20628, https://arxiv.org/abs/2611.19475, https://arxiv.org/abs/2611.40102, https://code.claude.com/docs/en/plugin-evals
 - Magnitude: 0.1
 - Applied: pixel-art.md tool-table date (C-20261221-1)
+
+### R-20261222-1 · 2026-12-22 · Nano Banana 3: layers, cut-outs, masks and upscaling in Google's guide
+- Summary: A second, full read of Google's image-generation guide for what the 2026-12-15 pass left out. On Nano Banana 3 only: a layer split into 3 to 6 full-canvas PNGs, single and multiple object cut-outs (a marked copy beside the clean picture picks one of many alike), edits limited by a binary mask, promptless upscaling to 2K, 4K and 8K with a 2K minimum input for 8K, and a layered SVG output. Google's own warning is the useful part for judging: the background layer is redrawn across the frame, so untouched pixels can shift, and an RGBA file may be fully opaque.
+- Track: practice
+- Sources: Google AI Studio docs, image generation (https://aistudio.google.com/docs/image-generation, read 2026-12-22)
+- Magnitude: 0.1 (vendor facts, nothing generated here)
+- Applied: skills/artwright-judge/references/models/closed-models.md (Gemini image section)
