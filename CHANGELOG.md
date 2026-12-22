@@ -6,7 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
-- 0.12.8 · untagged: C-20261221-1, law table and generation-model profiles brought up to 2026-12-21; no measure.
+- 0.12.8 · 2026-12-21: C-20261221-1, law table and generation-model profiles brought up to 2026-12-21; no measure.
 - 0.12.7 · 2026-12-17: C-20261217-3, style catalogue for pixel critique; no measure.
 - 0.12.6 · 2026-12-17: C-20261217-2, painterly digital still-life cues; no measure.
 - 0.12.5 · 2026-12-17: C-20261217-1, hue step per ramp measured; no measure of the skill.
