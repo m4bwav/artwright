@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.8 · untagged: C-20261221-1, law table and generation-model profiles brought up to 2026-12-21; no measure.
 - 0.12.7 · 2026-12-17: C-20261217-3, style catalogue for pixel critique; no measure.
 - 0.12.6 · 2026-12-17: C-20261217-2, painterly digital still-life cues; no measure.
 - 0.12.5 · 2026-12-17: C-20261217-1, hue step per ramp measured; no measure of the skill.
@@ -50,6 +51,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261221-1 · 2026-12-21 · Law table and model profiles refreshed, FLUX 3 Klein added (0.12.8)
+- because: R-20261221-1, R-20261221-2, R-20261221-3, R-20261221-4, R-20261221-5.
+- files: skills/artwright/references/law.md; skills/artwright-judge/references/models/ (new flux3-klein.md; README, flux2, qwen-image, minimax-h3, wan, z-image-turbo, closed-models); skills/artwright-pixel/references/pixel-art.md (tool-table date); RESEARCH.md (understanding, open questions, search plan); .claude-plugin/plugin.json and aw.py (version).
+- The Getty row now carries the appeal judgment and the EU row the ended grace period. The hosted profiles stop naming deprecated or closed models, and the MiniMax H3 profile states where its licence does not apply.
 
 ### C-20261217-3 · 2026-12-17 · Name the style before the craft rules (0.12.7)
 - because: harvest item pixelart-style-neon-rim (local folder, pointed out by Mark): a neon rim-light piece breaks fill and AA rules on purpose, and the critique would have called that a defect.

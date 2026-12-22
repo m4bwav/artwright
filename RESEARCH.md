@@ -27,16 +27,19 @@ Topic: artistic vision and analysis for agents and sibling plugins: judging and 
   - Modern open models read prose through LLM encoders.
   - Negative prompts work only where CFG is above 1: not on Z-Image Turbo or FLUX.2, yes on Qwen-Image.
   - Negation rules differ per model (MiniMax H3 against Veo 3.1).
+  - FLUX 3 Image Klein needs its prompt upsampler; hosted model names turn over within months. (R-20261221-2, -3)
+  - MiniMax H3 and H3-Image are not licensed for use in the USA, UK, EU or South Korea. (R-20261221-4)
   - Critic-in-the-loop revision beats parallel sampling. (R-20261021-9)
 - **Law**:
   - Human authorship stands (Thaler cert denied 2026-03-02).
   - Andersen v. Stability will not reach summary judgment before late 2027.
-  - EU AI Act Article 50 applies from 2026-08-02, with marking for older systems due 2026-12-02. (R-20261021-10)
+  - Getty v. Stability: the UK Court of Appeal dismissed Getty's appeal on 2026-12-10; downloaded weights are not an "article".
+  - EU AI Act Article 50 applies from 2026-08-02; the grace period for older systems ended 2026-12-02. (R-20261021-10, R-20261221-1)
 - **Image cost**: `ceil(w/28) x ceil(h/28)` tokens, 2576 px on 4.7+ models. Size before Read; Claude cannot tell AI-made images. (R-20261021-11)
 - **Tooling**: no used art critic exists. Copy the aseprite-ai-artist critic method; point to Aseprite MCPs, pixel fixers and museum MCPs. (R-20261021-12)
 - **Sources**:
   - The Met v1 search is retired (use v1.1), and the old Rijksmuseum API is retired.
-  - AIC needs an `AIC-User-Agent` header, and Getty SPARQL refuses scripts.
+  - AIC needs an `AIC-User-Agent` header. Getty moved to data.getty.edu on 2026-12-07; historywright holds the working query.
   - Price databases are paid and block agents.
   - Facts route through historywright. (R-20261021-13, -22)
 - **Gold answers**:
@@ -57,10 +60,10 @@ Topic: artistic vision and analysis for agents and sibling plugins: judging and 
 - Palette licences for Sweetie 16, Endesga 32 and DawnBringer 16/32 (none found; fetched on request, not bundled; R-20261021-24).
 - Rijksmuseum data licence today; Paris Musées token rule; National Palace Museum API.
 - Sources for Islamic, African, Oceanic, Mesoamerican traditions, the primitivism critique, the Shilpa Shastras, and the Xie He translation debate: drafted from model knowledge, `verified: false` until sourced.
-- MiniMax H3 licence territory (the Community License form names USA/EU/UK/South Korea; whether local use there needs approval); Qwen-Image 2.1 commercial terms; Midjourney V8 parameters (R-20261021-27).
+- FLUX Kommunity License terms (behind a click); Qwen-Image 2.1 commercial terms (R-20261021-27, R-20261221-2).
 - Basquiat and Clemente named as neo-expressionists by a fetched source (Tate names Baselitz, Kiefer, Schnabel, Salle).
-- Christie's catalogue glossary (not reachable by the tools); the EU marking date for older systems against the Official Journal text.
-- Getty v. Stability Court of Appeal date; Allen v. Perlmutter ruling; Copyright Office Part 3 final; Digital Omnibus changes to Article 50 dates.
+- Christie's catalogue glossary (not reachable by the tools).
+- Whether Getty seeks a Supreme Court appeal; Allen v. Perlmutter ruling; Copyright Office Part 3 final.
 - Whether stdlib PNG decoding is fast enough on Python 3.9 (measured on 3.14 only).
 
 ## Search plan
@@ -68,10 +71,10 @@ Topic: artistic vision and analysis for agents and sibling plugins: judging and 
 Four tracks; every refresh runs at least one query on each, scoped to the period since the last refresh. Run `aw.py doctor --probe` first: an endpoint move is the most likely change.
 
 - Subject:
-  - arXiv listing API (`export.arxiv.org/api/query`, sorted by date) for `aesthetic AND (MLLM OR VLM) AND (judge OR benchmark)`, `art style AND (VLM OR CLIP)`, `"reward model" AND image AND aesthetic`.
+  - arXiv listing API (`https://export.arxiv.org/api/query`, sorted by date; the `http://` address returns an empty body, which is not "no results"; parse the XML, since a loose pattern pairs an ID with the next title) for `aesthetic AND (MLLM OR VLM) AND (judge OR benchmark)`, `art style AND (VLM OR CLIP)`, `"reward model" AND image AND aesthetic`.
   - SEP aesthetics entries (dated revisions).
   - Museum API docs and change notes (metmuseum.github.io, data.rijksmuseum.nl/docs, api.artic.edu/docs, openaccess-api.clevelandart.org).
-  - Generation model cards on huggingface.co and the vendors' prompt guides (docs.bfl.ai, Vertex Veo guide, blog.comfy.org).
+  - Generation model cards on huggingface.co and the vendors' prompt guides (docs.bfl.ml, Vertex Veo guide, blog.comfy.org); OpenAI's deprecations page and docs.midjourney.com Version page for hosted models.
   - Legal trackers: chatgptiseatingtheworld.com for Andersen, copyright.gov/ai, the EU Official Journal for Article 50.
   - Nature and Science for new rock-art dates.
   - Auction-house press releases for Ming and record sales.
@@ -375,3 +378,38 @@ Four tracks; every refresh runs at least one query on each, scoped to the period
 - Sources: https://doi.org/10.1145/3799902.3811228
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b3-keepers.json)
+
+### R-20261221-1 · 2026-12-21 · Law: Getty loses its UK appeal, the EU grace period has ended
+- Summary: The Court of Appeal dismissed Getty's appeal on 2026-12-10 ([2026] EWCA Civ 1599): an "article" in ss. 22 and 23 CDPA must be tangible, and an infringing copy must itself contain a copy; the finding that Stability distributed weights in the UK through Hugging Face was reversed. The judgment was seen listed on Find Case Law; the holdings come from law-firm and IPKat summaries. The Official Journal text of Regulation (EU) 2026/1744 confirms 2 December 2026 as the marking date for systems on the market before 2 August 2026. Andersen: newest tracker post 2026-11-17, a discovery order. Copyright Office Part 3 still pre-publication. Thaler and Steam unchanged. Allen: no ruling found; Justia refused the fetch and secondary sources disagree on the date of the last reply.
+- Track: subject
+- Sources: https://caselaw.nationalarchives.gov.uk/atom.xml?query=%22Getty%20Images%22%20Stability, https://www.linklaters.com/insights/blogs/digilinks/2026/december/uk-getty-v-stability-ai, https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744, https://chatgptiseatingtheworld.com/category/andersen-v-stability-ai/, https://www.copyright.gov/ai/, https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/25-449.html, https://partner.steamgames.com/doc/gettingstarted/contentsurvey
+- Magnitude: 0.4
+- Applied: C-20261221-1
+
+### R-20261221-2 · 2026-12-21 · Open image models: FLUX 3 Image Klein, Qwen-Image-2.1-Turbo
+- Summary: FLUX 3 Image Klein (October 2026) is a 5.6B open-weights model for text-to-image, editing with up to 10 references and bounding-box layout. Its makers say not to use it without its 9B prompt upsampler. Qwen-Image-2.1-Turbo (2026-10-09) is official: 8 steps, CFG 1. Z-Image and FLUX.2 licences are unchanged; Wan 2.2 is still the newest downloadable Wan line, with Animate-2 and Wan-Dancer added in July. Cards and docs read; no model was run.
+- Track: subject
+- Sources: https://docs.bfl.ml/flux_3/flux3_image_klein.md, https://github.com/black-forest-labs/flux-3-image-klein, https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo, https://huggingface.co/Tongyi-MAI/Z-Image-Turbo, https://huggingface.co/black-forest-labs/FLUX.2-klein-4B, https://huggingface.co/Wan-AI
+- Magnitude: 0.4
+- Applied: C-20261221-1
+
+### R-20261221-3 · 2026-12-21 · Hosted models: three profiles named models that are deprecated or gone
+- Summary: `gpt-image-2` was deprecated on 2026-11-10 and ends 2027-02-10; the current pair is `gpt-image-2.6-sunburst` and `-flare`, with a `complexity` setting, markup edits, and SVG and GIF output. Midjourney V9 became the default on 2026-12-09; its docs now answer a plain fetch, and confirm `--no` and that Omni Reference is V7 only. The Veo 3.1 previews are shut down on the Gemini API, which points to `gemini-omni-1.2-flash`; Veo 3.1 remains on Google Cloud. OpenAI's deprecations page confirms that Sora 2 and the Videos API ended 2026-09-24.
+- Track: subject
+- Sources: https://developers.openai.com/api/docs/guides/image-generation, https://developers.openai.com/api/docs/deprecations, https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version, https://docs.midjourney.com/hc/en-us/articles/32173351982093-No, https://docs.midjourney.com/hc/en-us/articles/36285124473997-Omni-Reference, https://ai.google.dev/gemini-api/docs/video, https://ai.google.dev/gemini-api/docs/omni, https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate
+- Magnitude: 0.5
+- Applied: C-20261221-1
+
+### R-20261221-4 · 2026-12-21 · MiniMax H3 licence read: four territories excluded, outputs included
+- Summary: The LICENSE file of MiniMax-H3 limits the grant to an Applicable Territory that leaves out the European Union, the United Kingdom, South Korea and the United States, and forbids using or displaying the model "or any of their Outputs" outside it; a separate licence is available on request. H3-Image (2026-11-03; stills up to about 16 megapixels, 16 references, 6 steps, no CFG) has the same exclusion in its own licence. This settles the open question of 2026-10-21.
+- Track: subject
+- Sources: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE, https://huggingface.co/MiniMaxAI/MiniMax-H3-Image, https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE
+- Magnitude: 0.5
+- Applied: C-20261221-1
+
+### R-20261221-5 · 2026-12-21 · Tooling, practice and testing sweep; market golds searched
+- Summary: Tooling: still no used art critic on skills.sh or in the MCP registry (new Aseprite and museum servers only); the four pixel fixers and critics checked are MIT and not archived; Pillow is at 13.0.0. Practice: a pixel-art guide from Mopan (a vendor; on Hacker News 2026-12-11) gives the same rules as ours (whole-number scale, most common colour per cell, about 20 degrees of hue between swatches at most, opaque or empty pixels). No December piece on AI attribution found. Testing (abstracts read): PixelBench had a multimodal judge check pixel art against human rankings, and general language models drawing by code did well; StyleJudge, given example pairs of the wanted style, still correlates with people only at 0.29 to 0.38, one more reason for no lone scores; PAPify constrains a diffusion model to a fixed grid and palette while it denoises. No new study of order effects in art judging was found. The plugin-evals docs still show image files to an `llm` judge as images. Market: a search found no newer Ming vase, oldest-art or auction record; the golds were not re-verified at source. The five partly failing eval cases concern graders and one trigger flake (T-20261022-3, T-20261022-4); nothing here explains them.
+- Track: tooling, practice, testing
+- Sources: https://skills.sh, https://registry.modelcontextprotocol.io, https://pypi.org/project/pillow/, https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai, https://arxiv.org/abs/2611.20628, https://arxiv.org/abs/2611.19475, https://arxiv.org/abs/2611.40102, https://code.claude.com/docs/en/plugin-evals
+- Magnitude: 0.1
+- Applied: pixel-art.md tool-table date (C-20261221-1)

@@ -13,19 +13,19 @@
   "source": null,
   "topic": "An artist's eye for agents: judging and comparing images pairwise in both orders, style and movement with trait evidence, critique of all visual art (pixel and 2D/3D digital especially), art theory, and art facts held to historywright's standard",
   "tier": "moderate",
-  "interval_days": 60,
-  "last_checked": "2026-10-21",
-  "next_due": "2026-12-20",
+  "interval_days": 40.0,
+  "last_checked": "2026-12-21",
+  "next_due": "2027-02-04",
   "verify_at_use": false,
   "volatile_claims": [
     {
       "claim": "law.md status table (Andersen, Getty appeal, Thaler, Allen, USCO, EU AI Act Art. 50, Steam)",
-      "checked": "2026-10-21",
+      "checked": "2026-12-21",
       "recheck_days": 45
     },
     {
-      "claim": "artwright-judge model profiles (Z-Image, FLUX.2, Qwen-Image, MiniMax H3, Wan, closed models)",
-      "checked": "2026-10-21",
+      "claim": "artwright-judge model profiles (Z-Image, FLUX.2, FLUX 3 Klein, Qwen-Image, MiniMax H3, Wan, closed models)",
+      "checked": "2026-12-21",
       "recheck_days": 60
     },
     {
@@ -48,12 +48,18 @@
       "m": null,
       "interval_after": 60,
       "note": "created (Step 2 build); creation pass 2026-10-21; 60 days per the synthesis"
+    },
+    {
+      "date": "2026-12-21",
+      "m": 0.5,
+      "interval_after": 40.0,
+      "note": "Getty appeal dismissed, EU grace period over, H3 licence excludes four territories, hosted profiles replaced, FLUX 3 Klein added; market golds not stamped (search only) · cost: searches 10 · fetches about 75 (API calls included; the first 25 tallied late)"
     }
   ],
   "counts": {
     "learnings": 0,
     "changes": 0,
-    "research": 0,
+    "research": 1,
     "tests": 1
   },
   "consolidate_every": 25,

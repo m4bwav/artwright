@@ -2,7 +2,7 @@
 
 Thin profiles for hosted image and video models. Most facts here come from secondary sources, so check the vendor's current docs before relying on any of them.
 
-Checked 2026-10-21 · Back to [README.md](README.md)
+Checked 2026-12-21 · Back to [README.md](README.md)
 
 Shared rules for all hosted models:
 
@@ -12,7 +12,10 @@ Shared rules for all hosted models:
 
 ## GPT Image (OpenAI)
 
-- **Model:** `gpt-image-2` is the "latest" GPT Image model, through the Image API (generate and edit) or as a tool in the Responses API. It may need organisation verification. `verified: yes` (developers.openai.com image-generation guide). Reported release 2026-04-21: `verified: no`.
+- **Models:** `gpt-image-2.6-sunburst` (detailed work, precise edits) and `gpt-image-2.6-flare` (fast iteration), through the Image API or as a tool in the Responses API. The 2.5 pair of the same names still works. `gpt-image-2` is deprecated and ends 2027-02-10; `gpt-image-1`, `-1-mini`, `-1.5` and `chatgpt-image-latest` are past their end dates. May need organisation verification. `verified: yes` (developers.openai.com image-generation guide and deprecations page)
+- **Settings that change the picture:** `complexity` (low, medium, high; high when left out) sets how much the model plans before drawing, apart from `quality`. High helps dense text and layouts but can add changes nobody asked for, so drop it for a small edit. `verified: yes`
+- **Fix channels:** a mask steers an edit but is "entirely prompt-based", so check outside it for changes. A markup layer (circles and sketches on a transparent PNG of the same size) shows where to edit. SVG and animated GIF output exist. `verified: yes`
+- **Known weak spots, by OpenAI's own list:** exact text placement, the same character or brand mark across images, precise layout. `verified: yes`
 - **Negatives:** no negative field. State positives. `verified: no`
 - **Style policy:** refuses "the style of a living artist" (since March 2025) and allows studio styles. Describe traits instead. `verified: no` (press)
 
@@ -36,19 +39,26 @@ Checked 2026-12-15 against Google's image-generation docs (aistudio.google.com/d
 
 ## Midjourney
 
-- **Version:** V8.x (V8.1 April 2026; V8.2 reported as the default from 2026-07-24). The official docs refused automated reads. `verified: no`
-- **Parameters:** `--no` (negative) is kept in V8.1. `--sref`, moodboards, `--stylize`, `--chaos` and personalisation are reported. `--oref` (omni reference) is reported unsupported on V8.1; use V7 for it. `verified: no`
+- **Version:** V9 is the default since 2026-12-09; V8.2 was from 2026-07-24. V9 follows prompts more closely, takes prompts up to four times longer than V8.2 and renders text more reliably. `--thinking` puts more planning into an image. `verified: yes` (docs.midjourney.com, Version)
+- **Negatives:** `--no fruit, apple` at the end of the prompt, never "without" or "don't" in the sentence. Each word is read alone, so "--no modern clothing" also reads as "no clothing" and can trip moderation; name the clothing you want instead. `verified: yes` (docs, No)
+- **References:** Omni Reference (`--oref`) is V7 only. On V8.x and V9 use the Edit Model, and edits of V9 images run on the V8.2 Edit Model. `verified: yes` (docs, Omni Reference and Version)
 - **Character:** strong default aesthetic (colour and mood). Push against it with `--style raw` and low `--stylize` when the brief wants plain. `verified: no`
+
+## Gemini Omni Flash (Google)
+
+- **Model:** `gemini-omni-1.2-flash`, video with native audio, 3 to 15 seconds (10 when unset), 720p by default. It is what Google points to on the Gemini API now that the Veo 3.1 previews are shut down there. `verified: yes` (Gemini API docs, Omni and Video pages)
+- **References:** up to 6 images; first and last frame together only up to 10 seconds. Describe the motion exactly ("make it move" gives poor results). `verified: yes`
 
 ## Veo 3.1 (Google)
 
+- **Where:** Google Cloud only (`veo-3.1-generate-001`, `veo-3.1-fast-generate-001`); clips of 4, 6 or 8 seconds. The previews on the Gemini API are shut down. `verified: yes` (Google Cloud model page, Gemini API Video page)
 - **Prompt elements:** subject, action, scene, camera angle, camera movement, lens and optics, style, temporal elements, audio, cinematic terms. Audio goes in separate sentences, with dialogue attributed to a described character. `verified: yes` (Vertex AI Veo prompt guide, updated 2026-10-21)
-- **Negatives:** a negative prompt field exists. List the unwanted things ("wall, frame"), never "no" or "don't". `verified: yes`
+- **Negatives:** a negative prompt field exists. List the unwanted things ("wall, frame"), never "no" or "don't". `verified: yes` (same guide, read 2026-10-21)
 
 ## Sora 2 (OpenAI)
 
-- **Status:** the app was reported shut down on 2026-04-26 and the API on 2026-09-24. Do not target it without checking OpenAI's deprecations page. `verified: no`
+- **Status:** gone. The Videos API and every `sora-2` model ended on 2026-09-24, with no one-to-one replacement. `verified: yes` (OpenAI deprecations page)
 
 ## Others to profile when used
 
-Seedream 5.0 Pro (ByteDance), Kling, Runway. Not checked this pass.
+FLUX 3.1 Image and Video (hosted, Black Forest Labs), Seedream 5.0 Pro (ByteDance), Kling, Runway. Not checked this pass.

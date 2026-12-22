@@ -2,7 +2,7 @@
 
 What to prompt and which fix channels work on Alibaba Qwen's image models.
 
-Checked 2026-10-21 · Back to [README.md](README.md)
+Checked 2026-12-21 · Back to [README.md](README.md)
 
 - **Qwen-Image (original, 2025-08-04):**
   - A 20B model, Apache-2.0.
@@ -15,7 +15,8 @@ Checked 2026-10-21 · Back to [README.md](README.md)
 - **Qwen-Image 2.1:**
   - A 7B single-stream DiT, 40 steps in the examples. Sizes run up to 2048x2048 and 2752x1536. It has an RGBA transparent mode (prompt opens "This is an RGBA image with transparency.").
   - The card's examples show no CFG or negative-prompt settings.
-  - `verified: yes` (HF card Qwen/Qwen-Image-2.1). A 2.1 Turbo at 8 steps and CFG 1 is reported by secondary sources: `verified: no`.
+  - `verified: yes` (HF card Qwen/Qwen-Image-2.1)
+- **Qwen-Image-2.1-Turbo (2026-10-09):** the same 7B architecture at 8 steps, for text-to-image and editing. CFG is 1 by default, so negatives do nothing: rewrite them as positives. The checkpoint carries its own sampling schedule. Same Qwen Research licence as 2.1. `verified: yes` (HF card Qwen/Qwen-Image-2.1-Turbo)
 - **Licence of 2.1:** "Qwen Research License Agreement", which secondary sources read as non-commercial only. Check before commercial use. `verified: yes` for the name, `no` for the scope.
 - **Control:** InstantX Union ControlNet (canny, soft edge, depth, pose), DiffSynth canny, depth and inpaint patches, and a DiffSynth union LoRA. Qwen-Image-Edit models handle reference-based edits. `verified: yes` (Comfy docs) for the original only.
 - **Word order:** describe in full sentences, subject first. Quote any text that must appear. `verified: no`
