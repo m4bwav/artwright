@@ -1439,5 +1439,8 @@ class Museum(unittest.TestCase):
                 self.assertGreater(img.w, 500)
 
 
+from test_help import HelpTest  # noqa: E402,F401  the checks run this file only
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

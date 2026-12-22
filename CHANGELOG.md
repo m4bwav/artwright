@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.9 · 2026-12-22: C-20261222-1, the help explains every command; no measure.
 - 0.12.8 · 2026-12-21: C-20261221-1, law table and generation-model profiles brought up to 2026-12-21; no measure.
 - 0.12.7 · 2026-12-17: C-20261217-3, style catalogue for pixel critique; no measure.
 - 0.12.6 · 2026-12-17: C-20261217-2, painterly digital still-life cues; no measure.
@@ -51,6 +52,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261222-1 · 2026-12-22 · the help explains every command (0.12.9)
+- because: an agent that starts with `aw.py --help` saw 25 names and had to guess, or read the whole skill.
+- files: skills/artwright/scripts/aw.py, tests/test_help.py (new), version fields
+- `aw.py --help` says what each of its 25 commands does. Before, it only listed their names.
 
 ### C-20261221-1 · 2026-12-21 · Law table and model profiles refreshed, FLUX 3 Klein added (0.12.8)
 - because: R-20261221-1, R-20261221-2, R-20261221-3, R-20261221-4, R-20261221-5.
