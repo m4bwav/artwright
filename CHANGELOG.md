@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.9 · 2026-12-22: C-20261222-1, the help explains every command; no measure.
 - 0.12.8 · 2026-12-21: C-20261221-1, law table and generation-model profiles brought up to 2026-12-21; no measure.
 - 0.12.7 · 2026-12-17: C-20261217-3, style catalogue for pixel critique; no measure.
 - 0.12.6 · 2026-12-17: C-20261217-2, painterly digital still-life cues; no measure.
