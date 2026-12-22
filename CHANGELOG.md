@@ -77,6 +77,16 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 - files: skills/artwright-pixel/SKILL.md (Palette roles).
 - The critique now names the usual size of a step and points at the measure.
 
+### C-20261215-1 · 2026-12-15 · Gemini image profile: Nano Banana 3 and the current family (0.12.5)
+- because: R-20261215-1
+- files: skills/artwright-judge/references/models/closed-models.md (Gemini image section); RESEARCH.md
+- The Gemini section now lists the current model IDs, settings, reference limits, transparency rules and Google's prompt rules from the vendor docs, plus one tester's practice and output checks marked unverified.
+
+### C-20261214-1 · 2026-12-14 · Pose from a stand-in picture; pose words by place in the frame (0.12.5)
+- because: R-20261214-1 (a method from a forum post, r/StableDiffusion 1yfddj4)
+- files: skills/artwright-judge/references/models/README.md (Rules that hold across all of them), RESEARCH.md
+- Two rules, `verified: no`: a generated faceless stand-in in the pose plus one character view into an edit model, separate views rather than a sheet; pose words that place body parts in the frame and name near and far limbs. No script: both are prompt judgement.
+
 ### C-20261212-2 · 2026-12-12 · Mood carriers and the overworked final (0.12.4)
 
 because: book harvest (Sam Marshall, Sketch: A Project Guide to Drawing with Confidence, 2026, ch. 4, 13).
