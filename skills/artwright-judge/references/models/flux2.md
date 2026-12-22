@@ -1,8 +1,8 @@
 # FLUX.2 (dev, klein)
 
-What to prompt and which fix channels work on Black Forest Labs' FLUX.2 open models.
+What to prompt and which fix channels work on Black Forest Labs' FLUX.2 open models. The newer open model is [FLUX 3 Image Klein](flux3-klein.md).
 
-Checked 2026-10-21 · Back to [README.md](README.md)
+Checked 2026-12-21 · Back to [README.md](README.md)
 
 - **Models:**
   - [dev]: a 32B rectified-flow transformer. The example uses 50 steps (28 is "a good trade-off") at guidance 4, which is distilled guidance and not true CFG.

@@ -2,7 +2,7 @@
 
 What to prompt and which fix channels work on Tongyi-MAI's Z-Image family.
 
-Checked 2026-10-21 · Back to [README.md](README.md)
+Checked 2026-12-21 (cards unchanged since the last check) · Back to [README.md](README.md)
 
 - **Model:** a 6B single-stream DiT. Turbo is distilled to 8 function evaluations (9 steps in the example code). The base model takes 28-50 steps. Z-Image-Edit and Omni-Base were still "to be released" on the card. `verified: yes` (HF cards Tongyi-MAI/Z-Image-Turbo and Tongyi-MAI/Z-Image)
 - **Encoder:** Qwen3-4B (ComfyUI file `qwen_3_4b.safetensors`). Reads long prose, with bilingual English and Chinese text rendering. `verified: yes` (docs.comfy.org Z-Image tutorial)
