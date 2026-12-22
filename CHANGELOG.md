@@ -52,6 +52,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Changes
 
+### C-20261222-1 · 2026-12-22 · the help explains every command (0.12.9)
+- because: an agent that starts with `aw.py --help` saw 25 names and had to guess, or read the whole skill.
+- files: skills/artwright/scripts/aw.py, tests/test_help.py (new), version fields
+- `aw.py --help` says what each of its 25 commands does. Before, it only listed their names.
+
 ### C-20261221-1 · 2026-12-21 · Law table and model profiles refreshed, FLUX 3 Klein added (0.12.8)
 - because: R-20261221-1, R-20261221-2, R-20261221-3, R-20261221-4, R-20261221-5.
 - files: skills/artwright/references/law.md; skills/artwright-judge/references/models/ (new flux3-klein.md; README, flux2, qwen-image, minimax-h3, wan, z-image-turbo, closed-models); skills/artwright-pixel/references/pixel-art.md (tool-table date); RESEARCH.md (understanding, open questions, search plan); .claude-plugin/plugin.json and aw.py (version).
