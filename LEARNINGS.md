@@ -96,7 +96,7 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Rule: in an illustration painted over a render, add one question to the judge's read: does every large shadow or
   light band have a caster in the render (compare against the beauty or a shadow pass, same camera)? A dark band with
   no caster is a fault, not mood. Ask it per candidate, not in the pairwise comparison.
-- Evidence: ArvumElectrum-anim-work/sawmill-3d/scene/judge/ (ranking A > C > B), scene/review/picks.json (the game owner's
+- Evidence: a private game's work folder, scene/judge/ (ranking A > C > B), scene/review/picks.json (the game owner's
   note), scene/fix_shadow/ (the band and the mend); 2026-10-24.
 - Scope: artwright-judge (rubric), any judge of a painted-over-render image
 - Status: active · helpful 0 · harmful 1 · last_confirmed 2026-10-24
