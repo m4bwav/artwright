@@ -1442,5 +1442,8 @@ class Museum(unittest.TestCase):
 from test_help import HelpTest  # noqa: E402,F401  the checks run this file only
 
 
+from test_child_stdin import ChildStdin  # noqa: E402,F401  the checks run this file only
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

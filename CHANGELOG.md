@@ -54,6 +54,10 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Changes
 
+### C-20261223-1 · 2026-12-23 · a caller's list stays whole: ffmpeg gets no standard input (0.12.11)
+- because: ffmpeg reads key presses from the input it inherits. `aw.py` uses it for pictures that Pillow cannot open, so a shell loop over a list of files could lose names. Seen in sibling tools that work the same way, not in this one: it reads one frame, which is over before ffmpeg 9 looks at the keys.
+- files: skills/artwright/scripts/aw.py, tests/test_child_stdin.py, version fields
+
 ### C-20261222-2 · 2026-12-22 · Nano Banana 3 profile: layers, cut-outs, masks and upscaling (0.12.10)
 - because: R-20261222-1
 - files: skills/artwright-judge/references/models/closed-models.md (the Gemini section), RESEARCH.md, .claude-plugin/plugin.json
