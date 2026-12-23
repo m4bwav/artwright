@@ -50,7 +50,7 @@ import urllib.request
 import zlib
 from pathlib import Path
 
-VERSION = "0.12.10"
+VERSION = "0.12.11"
 UA = "artwright/%s (+https://github.com/m4bwav/artwright)" % VERSION
 IMG_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff"}
 TIERS = {"standard": (1568, 1568), "high": (2576, 4784)}  # long edge px, max visual tokens (R-20261021-11)
@@ -235,13 +235,13 @@ def _ffmpeg_read(path):
     ff = shutil.which("ffmpeg")
     if not ff:
         raise Fail("cannot decode %s: install Pillow (pip install pillow) or ffmpeg" % Path(path).suffix)
-    probe = subprocess.run([ff, "-hide_banner", "-i", str(path)], capture_output=True)
+    probe = subprocess.run([ff, "-hide_banner", "-i", str(path)], capture_output=True, stdin=subprocess.DEVNULL)
     m = re.search(rb"Video: .*?(\d{1,5})x(\d{1,5})", probe.stderr)
     if not m:
         raise Fail("ffmpeg could not read %s" % path)
     w, h = int(m.group(1)), int(m.group(2))
     r = subprocess.run([ff, "-v", "error", "-i", str(path), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgba", "-"],
-                       capture_output=True)
+                       capture_output=True, stdin=subprocess.DEVNULL)
     if r.returncode or len(r.stdout) < w * h * 4:
         raise Fail("ffmpeg decode failed: %s" % r.stderr.decode("utf-8", "replace")[:200])
     return Img(w, h, bytearray(r.stdout[:w * h * 4]))
