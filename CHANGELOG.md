@@ -6,6 +6,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 
 ## Releases
 
+- 0.12.10 · 2026-12-23: C-20261222-2, Nano Banana 3 profile gains layers, cut-outs, masks and upscaling; no measure.
 - 0.12.9 · 2026-12-22: C-20261222-1, the help explains every command; no measure.
 - 0.12.8 · 2026-12-21: C-20261221-1, law table and generation-model profiles brought up to 2026-12-21; no measure.
 - 0.12.7 · 2026-12-17: C-20261217-3, style catalogue for pixel critique; no measure.
@@ -52,6 +53,11 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
   (0.1.0 was installed locally, never tagged).
 
 ## Changes
+
+### C-20261222-2 · 2026-12-22 · Nano Banana 3 profile: layers, cut-outs, masks and upscaling (0.12.10)
+- because: R-20261222-1
+- files: skills/artwright-judge/references/models/closed-models.md (the Gemini section), RESEARCH.md, .claude-plugin/plugin.json
+- When a picture is split into layers, the background is drawn again across the whole frame, so untouched pixels can move, and an RGBA file may be opaque all over. These are the vendor's facts; nothing was generated to check them.
 
 ### C-20261222-1 · 2026-12-22 · the help explains every command (0.12.9)
 - because: an agent that starts with `aw.py --help` saw 25 names and had to guess, or read the whole skill.
