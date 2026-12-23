@@ -517,7 +517,12 @@ Quality boosters from the CLIP era (SD1.5, SDXL): words added to lift "quality" 
 - **Gemini image models (Nano Banana)**: Google's "golden rule" asks for natural sentences rather than keyword stacks.
 - **Z-Image, Wan, MiniMax H3**: they read prose through LLM encoders (Qwen3, umT5, Qwen3-VL).
 
-No controlled study measures these words on these models, so "dead" means no evidence of value, not proof of harm. Log any counter-evidence.
+Measured since (R-20261223-2): twenty tokens of such words after a prompt never made a model follow the scene better, on six models with neutral filler as the control (AuxBench, arXiv 2612.22461; `verified: yes`). That study did not score beauty. Our own small comparison by eye, on Z-Image Turbo and FLUX.2 Klein 4B with the same seeds:
+
+- **Quality words** in a row gave no better picture on Z-Image Turbo, which at times painted "8k" into the picture as a badge. On Klein 4B they changed little.
+- **Render words** stacked in a tail (octane render, unreal engine, hyperrealistic, cinematic, volumetric lighting, sharp focus) pushed most drawn scenes (flat vector, pencil, gouache, crayon) towards a 3D render or a photograph on both models. One of them alone left the medium as asked, so a single word is a waste, a stack is a fault.
+
+Log any counter-evidence.
 
 The list:
 
@@ -542,6 +547,8 @@ Exception: Qwen-Image's own model card appends a "positive magic" suffix (", Ult
 ## Living artist → traits
 
 A prompt that names a living artist gets the name replaced by the traits that make the look, with one line saying so. The name is never put back. Why: artist names are recognisable in outputs (arXiv 2507.18633), the US Copyright Office's Part 3 report (pre-publication, May 2025) lists living-artist style guardrails and market dilution, and OpenAI's image tool has refused living-artist styles since March 2025.
+
+Any artist's name, a dead one's too, can also add a person nobody asked for. In AuxBench (arXiv 2612.22461) a tail of three to five names raised unrequested people on all six models, by 6 to 52 points (Z-Image Turbo 42.5, but 6 for a single entry), most with painters of figures such as Mucha. For a scene without people, write the traits.
 
 Recipe. Fill each slot from what the work shows, using terms from this file:
 
