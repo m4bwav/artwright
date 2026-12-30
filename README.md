@@ -90,6 +90,8 @@ Claude Code: add this repository as a plugin marketplace and install `artwright`
 /plugin install artwright@artwright
 ```
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/artwright`.
+
 Other agents: link or copy each folder under `skills/` into your agent's skills folder (`~/.claude/skills`,
 `~/.agents/skills`, `~/.copilot/skills` or `.cursor/skills`). The skills share `artwright/scripts`, so install all
 four together. Optional: `pip install pillow` for speed and every image format ([how to install](https://github.com/m4bwav/artwright/wiki/Install-Python#optional-pillow)).
