@@ -58,6 +58,11 @@ python aw.py geomgate render/ painted.png   # did the painting keep the 3D rende
 python aw.py sprite new.png --refs sprites/ # a painted sprite's style against the set it joins
 python aw.py setfit new.png --refs a.jpg,b.jpg,c.jpg   # an illustration against the series it joins
 python aw.py comp new.png --text-band 0,0,1,0.15       # is the title band calm enough for text
+python aw.py diversity takes/               # are these seeds varied, or one picture eight times
+python aw.py sheet takes/ -o s.png --order similar     # look-alikes side by side
+python aw.py yardstick round2/ targets/ --against round1.json   # is this look round closer to the target
+python aw.py palette ui.png --lock          # does the screen keep to its two accent colours
+python aw.py hatch ink.png                  # which way do the strokes run
 python aw.py compare prepare a.png b.png    # the pair in both orders, labelled 1 and 2
 python aw.py rank --write                   # Bradley-Terry with ties into artwright/verdict.json
 ```
